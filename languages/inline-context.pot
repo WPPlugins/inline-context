@@ -1,0 +1,924 @@
+# Copyright (C) 2025 Joop Laan
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Inline Context 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-context\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-11-16T09:06:05+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: inline-context\n"
+
+#. Plugin Name of the plugin
+#: inline-context.php
+#: admin-settings.php:21
+#: build/index.js:2
+#: src/index.js:10
+msgid "Inline Context"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: inline-context.php
+msgid "https://wordpress.org/plugins/inline-context/"
+msgstr ""
+
+#. Description of the plugin
+#: inline-context.php
+msgid "Add inline expandable context to selected text in the block editor with direct anchor linking. Click to reveal, click again to hide."
+msgstr ""
+
+#. Author of the plugin
+#: inline-context.php
+msgid "Joop Laan"
+msgstr ""
+
+#. Author URI of the plugin
+#: inline-context.php
+msgid "https://profiles.wordpress.org/joop/"
+msgstr ""
+
+#: admin-settings.php:20
+msgid "Inline Context Settings"
+msgstr ""
+
+#: admin-settings.php:70
+msgid "Trigger Link Styling"
+msgstr ""
+
+#: admin-settings.php:77
+msgid "Note Appearance"
+msgstr ""
+
+#: admin-settings.php:84
+msgid "Chevron Icon"
+msgstr ""
+
+#: admin-settings.php:92
+msgid "Inline Mode Specific"
+msgstr ""
+
+#: admin-settings.php:100
+msgid "Scroll Margin"
+msgstr ""
+
+#: admin-settings.php:103
+msgid "Space from top of screen when jumping to anchor links. Useful for fixed headers."
+msgstr ""
+
+#: admin-settings.php:106
+#: admin-settings.php:235
+msgid "Hover Color"
+msgstr ""
+
+#: admin-settings.php:109
+msgid "Text color when hovering over the link."
+msgstr ""
+
+#: admin-settings.php:112
+msgid "Focus Color"
+msgstr ""
+
+#: admin-settings.php:115
+msgid "Text color when the link is focused (keyboard navigation)."
+msgstr ""
+
+#: admin-settings.php:118
+msgid "Focus Border Color"
+msgstr ""
+
+#: admin-settings.php:121
+msgid "Border color of the focus outline (accessibility feature)."
+msgstr ""
+
+#: admin-settings.php:124
+msgid "Open State Color"
+msgstr ""
+
+#: admin-settings.php:127
+msgid "Text color when the note is currently revealed."
+msgstr ""
+
+#: admin-settings.php:150
+msgid "Vertical Padding"
+msgstr ""
+
+#: admin-settings.php:153
+msgid "Internal spacing at top and bottom of note content."
+msgstr ""
+
+#: admin-settings.php:156
+msgid "Horizontal Padding"
+msgstr ""
+
+#: admin-settings.php:159
+msgid "Internal spacing at left and right of note content."
+msgstr ""
+
+#: admin-settings.php:162
+msgid "Background Color"
+msgstr ""
+
+#: admin-settings.php:165
+msgid "Background color of the note block."
+msgstr ""
+
+#: admin-settings.php:168
+msgid "Border Color"
+msgstr ""
+
+#: admin-settings.php:171
+msgid "Color of the border around the note."
+msgstr ""
+
+#: admin-settings.php:174
+msgid "Border Radius"
+msgstr ""
+
+#: admin-settings.php:177
+msgid "Roundness of note corners. Use 0px for square corners."
+msgstr ""
+
+#: admin-settings.php:180
+msgid "Box Shadow"
+msgstr ""
+
+#: admin-settings.php:183
+msgid "Drop shadow effect. Use CSS box-shadow format. Tooltips use enhanced shadow."
+msgstr ""
+
+#: admin-settings.php:186
+msgid "Font Size"
+msgstr ""
+
+#: admin-settings.php:189
+msgid "Text size within the note. Use em or px units."
+msgstr ""
+
+#: admin-settings.php:192
+msgid "Link Color"
+msgstr ""
+
+#: admin-settings.php:195
+msgid "Color of links within the note content."
+msgstr ""
+
+#: admin-settings.php:198
+msgid "Link Underline"
+msgstr ""
+
+#: admin-settings.php:205
+msgid "Whether links in notes should be underlined."
+msgstr ""
+
+#: admin-settings.php:229
+msgid "Default Color"
+msgstr ""
+
+#: admin-settings.php:232
+msgid "Color of the chevron in its normal state."
+msgstr ""
+
+#: admin-settings.php:238
+msgid "Color of the chevron when hovering over the link."
+msgstr ""
+
+#: admin-settings.php:241
+msgid "Size"
+msgstr ""
+
+#: admin-settings.php:244
+msgid "Size of the chevron icon relative to text."
+msgstr ""
+
+#: admin-settings.php:247
+msgid "Left Margin"
+msgstr ""
+
+#: admin-settings.php:250
+msgid "Space between the link text and the chevron."
+msgstr ""
+
+#: admin-settings.php:253
+msgid "Opacity"
+msgstr ""
+
+#: admin-settings.php:256
+msgid "Transparency in normal state (0 = invisible, 1 = solid)."
+msgstr ""
+
+#: admin-settings.php:259
+msgid "Hover Opacity"
+msgstr ""
+
+#: admin-settings.php:262
+msgid "Transparency when hovering (0 = invisible, 1 = solid)."
+msgstr ""
+
+#: admin-settings.php:285
+msgid "Vertical Margin"
+msgstr ""
+
+#: admin-settings.php:288
+msgid "Space above and below the inline note block. Not used in tooltip mode."
+msgstr ""
+
+#: admin-settings.php:291
+msgid "Accent Bar Width"
+msgstr ""
+
+#: admin-settings.php:294
+msgid "Width of the colored accent bar on the left side. Not used in tooltip mode."
+msgstr ""
+
+#: admin-settings.php:297
+msgid "Accent Bar Color"
+msgstr ""
+
+#: admin-settings.php:300
+msgid "Color of the accent bar on the left side. Not used in tooltip mode."
+msgstr ""
+
+#: admin-settings.php:362
+msgid "Customize how trigger links appear. These settings apply to both inline and tooltip display modes."
+msgstr ""
+
+#: admin-settings.php:369
+msgid "Customize the appearance of note content. These settings apply to both inline notes and tooltips."
+msgstr ""
+
+#: admin-settings.php:376
+msgid "These settings only apply when Display Mode is set to \"Inline notes\". They are not used in tooltip mode."
+msgstr ""
+
+#: admin-settings.php:383
+msgid "Customize the chevron icon that appears next to trigger links. These settings apply to both display modes."
+msgstr ""
+
+#: admin-settings.php:438
+msgid "General"
+msgstr ""
+
+#: admin-settings.php:439
+msgid "Styling"
+msgstr ""
+
+#: admin-settings.php:440
+msgid "Uninstall"
+msgstr ""
+
+#: admin-settings.php:476
+msgid "Display Settings"
+msgstr ""
+
+#: admin-settings.php:477
+msgid "Choose how inline context notes appear to your visitors on the frontend."
+msgstr ""
+
+#: admin-settings.php:485
+#: admin-settings.php:490
+msgid "Display Mode"
+msgstr ""
+
+#: admin-settings.php:497
+msgid "Show notes as inline note (default)"
+msgstr ""
+
+#: admin-settings.php:502
+msgid "Show notes as tooltips"
+msgstr ""
+
+#: admin-settings.php:505
+msgid "Inline notes expand below the trigger link when clicked. Tooltips appear as a popup near the trigger link when clicked or activated with keyboard."
+msgstr ""
+
+#: admin-settings.php:513
+#: admin-settings.php:527
+msgid "Save Changes"
+msgstr ""
+
+#: admin-settings.php:518
+msgid "Customize the appearance of inline context notes. Settings are organized by what they apply to: both display modes, or inline mode only."
+msgstr ""
+
+#: admin-settings.php:572
+msgid "Important:"
+msgstr ""
+
+#: admin-settings.php:573
+msgid "These settings determine what happens when you delete this plugin from WordPress."
+msgstr ""
+
+#: admin-settings.php:584
+msgid "Current Usage"
+msgstr ""
+
+#: admin-settings.php:589
+msgid "note"
+msgid_plural "notes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin-settings.php:593
+msgid "post with inline context links"
+msgid_plural "posts with inline context links"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin-settings.php:598
+msgid "View list of posts"
+msgstr ""
+
+#: admin-settings.php:604
+msgid "(no title)"
+msgstr ""
+
+#. translators: %s: number of additional posts
+#: admin-settings.php:620
+#, php-format
+msgid "...and %s more"
+msgstr ""
+
+#: admin-settings.php:632
+msgid "When Plugin is Deleted"
+msgstr ""
+
+#: admin-settings.php:635
+msgid "The following will always be removed:"
+msgstr ""
+
+#: admin-settings.php:637
+msgid "All stored notes (Custom Post Type data)"
+msgstr ""
+
+#: admin-settings.php:638
+msgid "All note categories"
+msgstr ""
+
+#: admin-settings.php:639
+msgid "Plugin settings and options"
+msgstr ""
+
+#: admin-settings.php:646
+msgid "Clean Up Post Content"
+msgstr ""
+
+#: admin-settings.php:657
+msgid "Remove inline context links from post content"
+msgstr ""
+
+#: admin-settings.php:661
+msgid "If checked, when the plugin is deleted, all inline context links will be converted to plain text in your posts. The link text will remain, but the expandable functionality will be removed."
+msgstr ""
+
+#: admin-settings.php:668
+msgid "⚠️ Important:"
+msgstr ""
+
+#: admin-settings.php:669
+msgid "Always create a complete database backup before uninstalling with this option enabled. This operation modifies your post content and cannot be automatically reversed."
+msgstr ""
+
+#: admin-settings.php:673
+msgid "Warning:"
+msgstr ""
+
+#. translators: %s: number of posts
+#: admin-settings.php:678
+#, php-format
+msgid "This will modify %s post in your database."
+msgid_plural "This will modify %s posts in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin-settings.php:691
+msgid "If unchecked, the links will remain in your content but will no longer be functional since the plugin code will be removed."
+msgstr ""
+
+#: admin-settings.php:700
+msgid "Save Uninstall Settings"
+msgstr ""
+
+#: admin-settings.php:706
+msgid "How Uninstall Works"
+msgstr ""
+
+#: admin-settings.php:708
+msgid "Configure the settings above to choose whether to clean up post content."
+msgstr ""
+
+#: admin-settings.php:709
+msgid "Deactivate the plugin (Plugins → Deactivate)."
+msgstr ""
+
+#: admin-settings.php:710
+msgid "Delete the plugin (Plugins → Delete)."
+msgstr ""
+
+#: admin-settings.php:711
+msgid "WordPress will automatically run the cleanup based on your settings above."
+msgstr ""
+
+#: admin-settings.php:716
+msgid "Recommendation:"
+msgstr ""
+
+#: admin-settings.php:717
+msgid "Before deleting the plugin, we recommend exporting your content as a backup. Go to Tools → Export in your WordPress admin."
+msgstr ""
+
+#: includes/class-cpt.php:61
+msgid "Note Categories"
+msgstr ""
+
+#: includes/class-cpt.php:62
+#: includes/class-cpt.php:334
+msgid "Note Category"
+msgstr ""
+
+#: includes/class-cpt.php:63
+msgid "Add New Category"
+msgstr ""
+
+#: includes/class-cpt.php:64
+msgid "Edit Category"
+msgstr ""
+
+#: includes/class-cpt.php:65
+msgid "All Categories"
+msgstr ""
+
+#: includes/class-cpt.php:66
+msgid "Search Categories"
+msgstr ""
+
+#: includes/class-cpt.php:83
+msgid "Inline Notes"
+msgstr ""
+
+#: includes/class-cpt.php:84
+msgid "Note"
+msgstr ""
+
+#: includes/class-cpt.php:85
+#: includes/class-cpt.php:86
+msgid "Add New Note"
+msgstr ""
+
+#: includes/class-cpt.php:87
+msgid "Edit Note"
+msgstr ""
+
+#: includes/class-cpt.php:88
+msgid "New Note"
+msgstr ""
+
+#: includes/class-cpt.php:89
+msgid "View Note"
+msgstr ""
+
+#: includes/class-cpt.php:90
+msgid "Search Notes"
+msgstr ""
+
+#: includes/class-cpt.php:91
+msgid "No notes found"
+msgstr ""
+
+#: includes/class-cpt.php:131
+msgid "Marked as reusable"
+msgstr ""
+
+#: includes/class-cpt.php:132
+msgid "Usage Count"
+msgstr ""
+
+#: includes/class-cpt.php:133
+msgid "Used In"
+msgstr ""
+
+#: includes/class-cpt.php:150
+msgid "Yes"
+msgstr ""
+
+#: includes/class-cpt.php:150
+msgid "No"
+msgstr ""
+
+#: includes/class-cpt.php:254
+msgid "All Notes"
+msgstr ""
+
+#: includes/class-cpt.php:256
+msgid "Reusable Only"
+msgstr ""
+
+#: includes/class-cpt.php:259
+msgid "Not Reusable"
+msgstr ""
+
+#: includes/class-cpt.php:324
+msgid "Note Content"
+msgstr ""
+
+#: includes/class-cpt.php:344
+msgid "Usage Statistics"
+msgstr ""
+
+#: includes/class-cpt.php:401
+#: build/index.js:1
+#: src/components/CategorySelector.js:24
+msgid "No category"
+msgstr ""
+
+#: includes/class-cpt.php:454
+msgid "Used in:"
+msgstr ""
+
+#: includes/class-cpt.php:457
+msgid "post"
+msgid_plural "posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-cpt.php:459
+msgid "times total"
+msgstr ""
+
+#: includes/class-cpt.php:462
+msgid "Not used yet"
+msgstr ""
+
+#: includes/class-cpt.php:469
+msgid "Used in these posts:"
+msgstr ""
+
+#: includes/class-cpt.php:512
+msgid "Mark as reusable"
+msgstr ""
+
+#: includes/class-cpt.php:515
+msgid "Reusable notes appear in search results and can be used across multiple posts."
+msgstr ""
+
+#: includes/class-cpt.php:523
+msgid "Note:"
+msgstr ""
+
+#: includes/class-cpt.php:524
+msgid "This note is used in multiple posts. Changes to the content will not automatically update existing usages."
+msgstr ""
+
+#: includes/class-cpt.php:533
+msgid "Before deleting this note:"
+msgstr ""
+
+#. translators: 1: number of times used, 2: number of posts
+#: includes/class-cpt.php:541
+#, php-format
+msgid "Deleting this note will remove %1$d use from %2$d post."
+msgid_plural "Deleting this note will remove %1$d uses from %2$d posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of posts using the note
+#: includes/class-cpt.php:635
+#, php-format
+msgid "This note is currently used in %d post. To unmark as reusable, first remove it from all posts."
+msgid_plural "This note is currently used in %d posts. To unmark as reusable, first remove it from all posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-frontend.php:96
+msgid "Context Notes"
+msgstr ""
+
+#: includes/class-frontend.php:98
+msgid "Notes"
+msgstr ""
+
+#: includes/class-frontend.php:121
+msgid "Back to text"
+msgstr ""
+
+#: includes/class-rest-api.php:65
+msgid "Note ID"
+msgstr ""
+
+#: includes/class-rest-api.php:74
+msgid "Post ID where the note is used"
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:85
+#: includes/class-taxonomy-meta.php:189
+msgid "Icon (Closed State)"
+msgstr ""
+
+#. translators: %s: URL to Dashicons reference
+#: includes/class-taxonomy-meta.php:96
+#: includes/class-taxonomy-meta.php:201
+#, php-format
+msgid "Enter a Dashicon class (e.g., <code>dashicons-info</code>). See <a href=\"%s\" target=\"_blank\">Dashicons reference</a>."
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:108
+#: includes/class-taxonomy-meta.php:214
+msgid "Icon (Open State)"
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:116
+#: includes/class-taxonomy-meta.php:223
+msgid "Icon to display when the note is expanded."
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:125
+#: includes/class-taxonomy-meta.php:233
+msgid "Icon Color"
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:132
+#: includes/class-taxonomy-meta.php:242
+msgid "Color for the category icon."
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:326
+msgid "Icons"
+msgstr ""
+
+#: includes/class-taxonomy-meta.php:327
+msgid "Color"
+msgstr ""
+
+#: includes/class-utils.php:33
+msgid "Internal Article"
+msgstr ""
+
+#: includes/class-utils.php:40
+msgid "External Article"
+msgstr ""
+
+#: includes/class-utils.php:47
+msgid "Source"
+msgstr ""
+
+#: includes/class-utils.php:54
+msgid "Infocard"
+msgstr ""
+
+#: inline-context.php:191
+msgid "Post IDs where this note is used"
+msgstr ""
+
+#: inline-context.php:230
+msgid "Number of times this note is used"
+msgstr ""
+
+#: inline-context.php:243
+msgid "Whether this note is marked as reusable"
+msgstr ""
+
+#: inline-context.php:391
+msgid "Success!"
+msgstr ""
+
+#: inline-context.php:392
+msgid "Usage data has been rebuilt for all inline context notes."
+msgstr ""
+
+#: build/cpt-editor.js:1
+#: build/index.js:1
+#: src/components/QuillEditor.js:99
+msgid "HTML Source"
+msgstr ""
+
+#: build/cpt-editor.js:1
+#: build/index.js:1
+#: src/components/QuillEditor.js:110
+msgid "Back to Visual Editor"
+msgstr ""
+
+#: build/cpt-editor.js:1
+#: build/index.js:1
+#: src/components/QuillEditor.js:118
+msgid "Edit HTML source…"
+msgstr ""
+
+#: build/cpt-editor.js:1
+#: build/index.js:1
+#: src/components/QuillEditor.js:88
+msgid "Add inline context…"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/CategorySelector.js:20
+msgid "Category (optional)"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/CategorySelector.js:34
+msgid "Choose a category to display a custom icon"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:34
+msgid "Link URL"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:47
+msgid "Search or paste URL"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:55
+msgid "Start typing to search for internal content or paste any URL"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:63
+msgid "Link Text (optional)"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:66
+msgid "Custom link text"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:78
+msgid "Insert Link"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/LinkControl.js:87
+#: src/components/PopoverActions.js:74
+#: src/components/PopoverActions.js:116
+msgid "Cancel"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/PopoverActions.js:59
+msgid "Make note non-reusable?"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/PopoverActions.js:64
+msgid "Are you sure you want to mark this note as no longer reusable? A new note will be created."
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:98
+#: src/components/PopoverActions.js:80
+msgid "Create New Note"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/PopoverActions.js:96
+msgid "Delete"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/PopoverActions.js:103
+msgid "Use as reusable note"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/PopoverActions.js:124
+msgid "Save"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:87
+msgid "Search existing notes"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:90
+msgid "Type to search…"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:106
+msgid "Searching…"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:113
+msgid "No reusable notes found. Try a different search or create a new note."
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:117
+msgid "No reusable notes yet. Create a note and mark it as reusable to see it here."
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NoteSearch.js:141
+msgid "Reusable note"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+#: src/components/NotesSidebar.js:219
+#: src/components/NotesSidebar.js:236
+#: src/sidebar.js:15
+#: src/sidebar.js:19
+msgid "Inline Context Notes"
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NotesSidebar.js:224
+msgid "No inline context notes in this post."
+msgstr ""
+
+#: build/index.js:1
+#: src/components/NotesSidebar.js:242
+msgid "1 note in this post"
+msgstr ""
+
+#. translators: %d: number of notes
+#: build/index.js:2
+#: src/components/NotesSidebar.js:244
+#, js-format
+msgid "%d notes in this post"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:140
+#: src/edit.js:205
+#: src/edit.js:218
+msgid "Untitled Note"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:642
+#: src/edit.js:666
+msgid "Inline context"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:717
+msgid "Reusable Note"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:723
+msgid "This note is marked as reusable and cannot be edited here. Changes must be made to the source note."
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:741
+msgid "Edit source note →"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:772
+#: src/edit.js:931
+msgid "Link copied"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:778
+#: src/edit.js:937
+msgid "Copying…"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:784
+#: src/edit.js:943
+msgid "Copy link to this note"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:818
+msgid "← Create new note instead"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:892
+msgid "Hide Link Form"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:896
+msgid "Add Link"
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:952
+msgid "Use the toolbar to format your inline context with bold, italic, links, and lists. Use \"Add Link\" for WordPress internal links, or click the code icon (&lt;/&gt;) to edit HTML source."
+msgstr ""
+
+#: build/index.js:2
+#: src/edit.js:971
+msgid "Or search reusable notes…"
+msgstr ""
+
+#: theme.json
+msgctxt "Style variation name"
+msgid "Inline Context"
+msgstr ""
