@@ -13,6 +13,99 @@ if ( ! is_admin() ) {
 }
 
 /**
+ * Export plugin settings as JSON file
+ */
+function inline_context_export_settings() {
+	// Get all plugin options.
+	$settings = array(
+		'version'                          => '1.0',
+		'inline_context_display_mode'      => get_option( 'inline_context_display_mode', 'inline' ),
+		'inline_context_tooltip_hover'     => get_option( 'inline_context_tooltip_hover', false ),
+		'inline_context_enable_animations' => get_option( 'inline_context_enable_animations', true ),
+		'inline_context_link_style'        => get_option( 'inline_context_link_style', 'text' ),
+		'inline_context_icon_placement'    => get_option( 'inline_context_icon_placement', 'middle' ),
+		'inline_context_css_variables'     => get_option( 'inline_context_css_variables', inline_context_get_default_css_variables() ),
+		'inline_context_active_preset'     => get_option( 'inline_context_active_preset', 'modern-blue' ),
+		'export_date'                      => gmdate( 'Y-m-d H:i:s' ),
+		'export_site'                      => get_bloginfo( 'name' ),
+	);
+
+	// Create filename.
+	$filename = 'inline-context-settings-' . gmdate( 'Y-m-d-His' ) . '.json';
+
+	// Send headers for download.
+	header( 'Content-Type: application/json' );
+	header( 'Content-Disposition: attachment; filename=' . $filename );
+	header( 'Cache-Control: no-cache, must-revalidate' );
+	header( 'Expires: 0' );
+
+	// Output JSON.
+	echo wp_json_encode( $settings, JSON_PRETTY_PRINT );
+	exit;
+}
+
+/**
+ * Import plugin settings from JSON file
+ *
+ * @param string $file_path Path to the uploaded file.
+ * @return true|WP_Error True on success, WP_Error on failure.
+ */
+function inline_context_import_settings( $file_path ) {
+	// Check if file exists.
+	if ( ! file_exists( $file_path ) ) {
+		return new WP_Error( 'file_not_found', __( 'Import file not found.', 'inline-context' ) );
+	}
+
+	// Read file contents.
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading uploaded file.
+	$json_content = file_get_contents( $file_path );
+
+	if ( false === $json_content ) {
+		return new WP_Error( 'read_error', __( 'Could not read import file.', 'inline-context' ) );
+	}
+
+	// Decode JSON.
+	$settings = json_decode( $json_content, true );
+
+	if ( null === $settings || ! is_array( $settings ) ) {
+		return new WP_Error( 'invalid_json', __( 'Invalid JSON format in import file.', 'inline-context' ) );
+	}
+
+	// Verify it's an Inline Context settings file.
+	if ( ! isset( $settings['version'] ) ) {
+		return new WP_Error( 'invalid_format', __( 'This does not appear to be a valid Inline Context settings file.', 'inline-context' ) );
+	}
+
+	// Import settings.
+	$imported_count = 0;
+
+	// Map of option names to sanitize callbacks.
+	$options_map = array(
+		'inline_context_display_mode'      => 'inline_context_sanitize_display_mode',
+		'inline_context_tooltip_hover'     => 'rest_sanitize_boolean',
+		'inline_context_enable_animations' => 'rest_sanitize_boolean',
+		'inline_context_link_style'        => 'inline_context_sanitize_link_style',
+		'inline_context_icon_placement'    => 'inline_context_sanitize_icon_placement',
+		'inline_context_css_variables'     => 'inline_context_sanitize_css_variables',
+		'inline_context_active_preset'     => 'sanitize_key',
+	);
+
+	foreach ( $options_map as $option_name => $sanitize_callback ) {
+		if ( isset( $settings[ $option_name ] ) ) {
+			$sanitized_value = call_user_func( $sanitize_callback, $settings[ $option_name ] );
+			update_option( $option_name, $sanitized_value );
+			++$imported_count;
+		}
+	}
+
+	if ( 0 === $imported_count ) {
+		return new WP_Error( 'no_settings', __( 'No valid settings found in import file.', 'inline-context' ) );
+	}
+
+	return true;
+}
+
+/**
  * Register settings page
  */
 function inline_context_add_settings_page() {
@@ -25,6 +118,59 @@ function inline_context_add_settings_page() {
 	);
 }
 add_action( 'admin_menu', 'inline_context_add_settings_page' );
+
+/**
+ * Handle export/import actions early, before any HTML output
+ */
+function inline_context_handle_export_import() {
+	// Only run on our settings page.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified below for each action.
+	if ( ! isset( $_GET['page'] ) || 'inline-context-settings' !== $_GET['page'] ) {
+		return;
+	}
+
+	// Handle export action.
+	if ( isset( $_POST['inline_context_export_settings'] ) ) {
+		check_admin_referer( 'inline_context_export_settings' );
+		inline_context_export_settings();
+		exit; // This is in inline_context_export_settings() but be explicit.
+	}
+
+	// Handle import action.
+	if ( isset( $_POST['inline_context_import_settings'] ) && isset( $_FILES['inline_context_import_file'] ) ) {
+		check_admin_referer( 'inline_context_import_settings' );
+
+		if ( empty( $_FILES['inline_context_import_file']['tmp_name'] ) ) {
+			add_settings_error(
+				'inline_context_messages',
+				'inline_context_import_error',
+				__( 'Please select a file to import.', 'inline-context' ),
+				'error'
+			);
+		} else {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File path sanitized by WordPress core.
+			$tmp_file = wp_unslash( $_FILES['inline_context_import_file']['tmp_name'] );
+			$result   = inline_context_import_settings( $tmp_file );
+
+			if ( is_wp_error( $result ) ) {
+				add_settings_error(
+					'inline_context_messages',
+					'inline_context_import_error',
+					$result->get_error_message(),
+					'error'
+				);
+			} else {
+				add_settings_error(
+					'inline_context_messages',
+					'inline_context_import_success',
+					__( 'Settings imported successfully!', 'inline-context' ),
+					'success'
+				);
+			}
+		}
+	}
+}
+add_action( 'admin_init', 'inline_context_handle_export_import', 5 );
 
 /**
  * Register settings
@@ -318,6 +464,12 @@ function inline_context_register_settings() {
 			'type'        => 'text',
 			'description' => __( 'Text size within the note. Use em or px units.', 'inline-context' ),
 		),
+		'note-text-color'     => array(
+			'label'       => __( 'Text Color', 'inline-context' ),
+			'default'     => 'inherit',
+			'type'        => 'text',
+			'description' => __( 'Color of text within the note. Use color keywords, hex codes, or "inherit" to use the default text color.', 'inline-context' ),
+		),
 		'note-link-color'     => array(
 			'label'       => __( 'Link Color', 'inline-context' ),
 			'default'     => '#2271b1',
@@ -483,6 +635,33 @@ function inline_context_sanitize_icon_placement( $input ) {
 }
 
 /**
+ * Detect which preset (if any) matches the current CSS variables
+ *
+ * @param array $variables CSS variables to check.
+ * @return string|null Preset key if match found, null otherwise.
+ */
+function inline_context_detect_active_preset( $variables ) {
+	$presets = Inline_Context_Utils::get_color_presets();
+
+	foreach ( $presets as $preset_key => $preset_data ) {
+		// Compare all variables with preset.
+		$matches = true;
+		foreach ( $preset_data['variables'] as $key => $value ) {
+			if ( ! isset( $variables[ $key ] ) || $variables[ $key ] !== $value ) {
+				$matches = false;
+				break;
+			}
+		}
+
+		if ( $matches ) {
+			return $preset_key;
+		}
+	}
+
+	return null; // No preset matches - custom values.
+}
+
+/**
  * Sanitize CSS variables
  *
  * @param array $input The input array of CSS variables to sanitize.
@@ -498,6 +677,14 @@ function inline_context_sanitize_css_variables( $input ) {
 		} else {
 			$sanitized[ $key ] = $default;
 		}
+	}
+
+	// Detect which preset (if any) matches the saved values.
+	$detected_preset = inline_context_detect_active_preset( $sanitized );
+	if ( $detected_preset ) {
+		update_option( 'inline_context_active_preset', $detected_preset );
+	} else {
+		update_option( 'inline_context_active_preset', 'custom' );
 	}
 
 	return $sanitized;
@@ -608,11 +795,44 @@ function inline_context_render_settings_page() {
 		);
 	}
 
+	// Handle apply preset action.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified below.
+	if ( isset( $_POST['inline_context_apply_preset'] ) && isset( $_POST['inline_context_preset_name'] ) ) {
+		check_admin_referer( 'inline_context_apply_preset' );
+
+		$preset_name = sanitize_key( wp_unslash( $_POST['inline_context_preset_name'] ) );
+		$presets     = Inline_Context_Utils::get_color_presets();
+
+		if ( isset( $presets[ $preset_name ] ) ) {
+			update_option( 'inline_context_css_variables', $presets[ $preset_name ]['variables'] );
+			update_option( 'inline_context_active_preset', $preset_name );
+
+			add_settings_error(
+				'inline_context_messages',
+				'inline_context_preset_success',
+				sprintf(
+					/* translators: %s: preset name */
+					__( 'Preset "%s" applied successfully.', 'inline-context' ),
+					$presets[ $preset_name ]['name']
+				),
+				'success'
+			);
+		} else {
+			add_settings_error(
+				'inline_context_messages',
+				'inline_context_preset_error',
+				__( 'Invalid preset selected.', 'inline-context' ),
+				'error'
+			);
+		}
+	}
+
 	// Define tabs.
 	$tabs = array(
-		'general'   => __( 'General', 'inline-context' ),
-		'styling'   => __( 'Styling', 'inline-context' ),
-		'uninstall' => __( 'Uninstall', 'inline-context' ),
+		'general'       => __( 'General', 'inline-context' ),
+		'styling'       => __( 'Styling', 'inline-context' ),
+		'import_export' => __( 'Import/Export', 'inline-context' ),
+		'uninstall'     => __( 'Uninstall', 'inline-context' ),
 	);
 
 	// Get current tab.
@@ -676,100 +896,173 @@ function inline_context_render_settings_page() {
 									<input type="radio" name="inline_context_display_mode" value="tooltip" <?php checked( $display_mode, 'tooltip' ); ?>>
 									<?php esc_html_e( 'Show notes as tooltips', 'inline-context' ); ?>
 								</label>
-							<p class="description">
-								<?php esc_html_e( 'Inline notes expand below the trigger link when clicked. Tooltips appear as a popup near the trigger link when clicked or activated with keyboard.', 'inline-context' ); ?>
-							</p>
-							<div id="tooltip-hover-option" style="margin-left: 25px; margin-top: 10px; <?php echo ( 'tooltip' !== $display_mode ? 'display: none;' : '' ); ?>">
-								<label>
-									<input type="checkbox" name="inline_context_tooltip_hover" value="1" <?php checked( get_option( 'inline_context_tooltip_hover', false ) ); ?>>
-									<?php esc_html_e( 'Also display the tooltip on mouse hover', 'inline-context' ); ?>
-								</label>
-								<p class="description" style="margin-left: 25px;">
-									<?php esc_html_e( 'When enabled, tooltips will appear when hovering over the link, in addition to click/keyboard activation.', 'inline-context' ); ?>
+								<p class="description">
+									<?php esc_html_e( 'Inline notes expand below the trigger link when clicked. Tooltips appear as a popup near the trigger link when clicked or activated with keyboard.', 'inline-context' ); ?>
 								</p>
-							</div>							</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">
-						<?php esc_html_e( 'Link Style', 'inline-context' ); ?>
-					</th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text">
-								<span><?php esc_html_e( 'Link Style', 'inline-context' ); ?></span>
-							</legend>
-							<?php
-							$link_style = get_option( 'inline_context_link_style', 'text' );
-							?>
-							<label>
-								<input type="radio" name="inline_context_link_style" value="text" <?php checked( $link_style, 'text' ); ?>>
-								<?php esc_html_e( 'Text style (default) - Link appears as regular text with a subtle indicator', 'inline-context' ); ?>
-							</label>
-							<br>
-							<label>
-								<input type="radio" name="inline_context_link_style" value="pill" <?php checked( $link_style, 'pill' ); ?>>
-								<?php esc_html_e( 'Pill style - Link appears as a button-like element with border and background', 'inline-context' ); ?>
-							</label>
-							<p class="description">
-								<?php esc_html_e( 'Choose how trigger links appear in your content. The pill style makes links more prominent. You can customize the appearance of each style in the Styling tab.', 'inline-context' ); ?>
-							</p>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row">
-						<?php esc_html_e( 'Icon Placement', 'inline-context' ); ?>
-					</th>
-					<td>
-						<fieldset>
-							<legend class="screen-reader-text">
-								<span><?php esc_html_e( 'Icon Placement', 'inline-context' ); ?></span>
-							</legend>
-							<?php
-							$icon_placement = get_option( 'inline_context_icon_placement', 'middle' );
-							?>
-							<label>
-								<input type="radio" name="inline_context_icon_placement" value="top" <?php checked( $icon_placement, 'top' ); ?>>
-								<?php esc_html_e( 'Top - Icon appears above the text baseline (superscript)', 'inline-context' ); ?>
-							</label>
-							<br>
-							<label>
-								<input type="radio" name="inline_context_icon_placement" value="middle" <?php checked( $icon_placement, 'middle' ); ?>>
-								<?php esc_html_e( 'Middle - Icon aligns with text center (default)', 'inline-context' ); ?>
-							</label>
-							<br>
-							<label>
-								<input type="radio" name="inline_context_icon_placement" value="bottom" <?php checked( $icon_placement, 'bottom' ); ?>>
-								<?php esc_html_e( 'Bottom - Icon appears below the text baseline (subscript)', 'inline-context' ); ?>
-							</label>
-							<p class="description">
-								<?php esc_html_e( 'Controls the vertical position of both the chevron icon and category icons. This setting applies consistently to all icon types.', 'inline-context' ); ?>
-							</p>
-						</fieldset>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Animations', 'inline-context' ); ?></th>
-					<td>
-						<fieldset>
-							<label>
-								<input type="checkbox" name="inline_context_enable_animations" value="1" <?php checked( get_option( 'inline_context_enable_animations', true ) ); ?>>
-								<?php esc_html_e( 'Enable subtle animations when notes appear', 'inline-context' ); ?>
-							</label>
-							<p class="description">
-								<?php esc_html_e( 'When enabled, notes will smoothly fade and slide in. When disabled, notes appear instantly. Always respects user preference for reduced motion.', 'inline-context' ); ?>
-							</p>
-						</fieldset>
-					</td>
-				</tr>
-			</table>				<p class="submit">
+								<div id="tooltip-hover-option" style="margin-left: 25px; margin-top: 10px; <?php echo ( 'tooltip' !== $display_mode ? 'display: none;' : '' ); ?>">
+									<label>
+										<input type="checkbox" name="inline_context_tooltip_hover" value="1" <?php checked( get_option( 'inline_context_tooltip_hover', false ) ); ?>>
+										<?php esc_html_e( 'Also display the tooltip on mouse hover', 'inline-context' ); ?>
+									</label>
+									<p class="description" style="margin-left: 25px;">
+										<?php esc_html_e( 'When enabled, tooltips will appear when hovering over the link, in addition to click/keyboard activation.', 'inline-context' ); ?>
+									</p>
+								</div>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<?php esc_html_e( 'Link Style', 'inline-context' ); ?>
+						</th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text">
+									<span><?php esc_html_e( 'Link Style', 'inline-context' ); ?></span>
+								</legend>
+								<?php
+								$link_style = get_option( 'inline_context_link_style', 'text' );
+								?>
+								<label>
+									<input type="radio" name="inline_context_link_style" value="text" <?php checked( $link_style, 'text' ); ?>>
+									<?php esc_html_e( 'Text style (default) - Link appears as regular text with a subtle indicator', 'inline-context' ); ?>
+								</label>
+								<br>
+								<label>
+									<input type="radio" name="inline_context_link_style" value="pill" <?php checked( $link_style, 'pill' ); ?>>
+									<?php esc_html_e( 'Pill style - Link appears as a button-like element with border and background', 'inline-context' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Choose how trigger links appear in your content. The pill style makes links more prominent. You can customize the appearance of each style in the Styling tab.', 'inline-context' ); ?>
+								</p>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">
+							<?php esc_html_e( 'Icon Placement', 'inline-context' ); ?>
+						</th>
+						<td>
+							<fieldset>
+								<legend class="screen-reader-text">
+									<span><?php esc_html_e( 'Icon Placement', 'inline-context' ); ?></span>
+								</legend>
+								<?php
+								$icon_placement = get_option( 'inline_context_icon_placement', 'middle' );
+								?>
+								<label>
+									<input type="radio" name="inline_context_icon_placement" value="top" <?php checked( $icon_placement, 'top' ); ?>>
+									<?php esc_html_e( 'Top - Icon appears above the text baseline (superscript)', 'inline-context' ); ?>
+								</label>
+								<br>
+								<label>
+									<input type="radio" name="inline_context_icon_placement" value="middle" <?php checked( $icon_placement, 'middle' ); ?>>
+									<?php esc_html_e( 'Middle - Icon aligns with text center (default)', 'inline-context' ); ?>
+								</label>
+								<br>
+								<label>
+									<input type="radio" name="inline_context_icon_placement" value="bottom" <?php checked( $icon_placement, 'bottom' ); ?>>
+									<?php esc_html_e( 'Bottom - Icon appears below the text baseline (subscript)', 'inline-context' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Controls the vertical position of both the chevron icon and category icons. This setting applies consistently to all icon types.', 'inline-context' ); ?>
+								</p>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Animations', 'inline-context' ); ?></th>
+						<td>
+							<fieldset>
+								<label>
+									<input type="checkbox" name="inline_context_enable_animations" value="1" <?php checked( get_option( 'inline_context_enable_animations', true ) ); ?>>
+									<?php esc_html_e( 'Enable subtle animations when notes appear', 'inline-context' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'When enabled, notes will smoothly fade and slide in. When disabled, notes appear instantly. Always respects user preference for reduced motion.', 'inline-context' ); ?>
+								</p>
+							</fieldset>
+						</td>
+					</tr>
+				</table>
+				<p class="submit">
 					<input type="submit" name="submit" class="button button-primary" value="<?php esc_attr_e( 'Save Changes', 'inline-context' ); ?>">
 				</p>
 			</form>
 
+		<?php elseif ( 'import_export' === $current_tab ) : ?>
+			<?php inline_context_render_import_export_tab(); ?>
+
 		<?php elseif ( 'styling' === $current_tab ) : ?>
 			<p><?php esc_html_e( 'Customize the appearance of inline context notes. Settings are organized by what they apply to: both display modes, or inline mode only.', 'inline-context' ); ?></p>
+
+			<div style="background: #fff; border: 1px solid #ccd0d4; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+				<h2 style="margin-top: 0;"><?php esc_html_e( 'Color Presets', 'inline-context' ); ?></h2>
+				<p><?php esc_html_e( 'Choose a pre-designed color scheme as a starting point. After applying a preset, you can customize any individual setting below.', 'inline-context' ); ?></p>
+
+				<form method="post" action="">
+					<?php wp_nonce_field( 'inline_context_apply_preset' ); ?>
+
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row">
+								<label for="inline_context_preset_select">
+									<?php esc_html_e( 'Select Preset', 'inline-context' ); ?>
+								</label>
+							</th>
+							<td>
+								<select name="inline_context_preset_name" id="inline_context_preset_select" class="regular-text">
+									<?php
+									$presets        = Inline_Context_Utils::get_color_presets();
+									$active_preset  = get_option( 'inline_context_active_preset', 'modern-blue' );
+									$current_values = get_option( 'inline_context_css_variables', inline_context_get_default_css_variables() );
+
+									// Check if current values actually match the stored preset.
+									$detected_preset = inline_context_detect_active_preset( $current_values );
+									if ( $detected_preset !== $active_preset ) {
+										$active_preset = $detected_preset ? $detected_preset : 'custom';
+									}
+
+									// Add Custom option first if currently active.
+									if ( 'custom' === $active_preset ) {
+										printf(
+											'<option value="custom" selected data-description="%s">%s</option>',
+											esc_attr__( 'You have customized the color settings', 'inline-context' ),
+											esc_html__( 'Custom', 'inline-context' )
+										);
+									}
+
+									// Add all presets.
+									foreach ( $presets as $key => $preset ) {
+										printf(
+											'<option value="%s" data-description="%s"%s>%s</option>',
+											esc_attr( $key ),
+											esc_attr( $preset['description'] ),
+											selected( $active_preset, $key, false ),
+											esc_html( $preset['name'] )
+										);
+									}
+
+									// Add Custom option at the end if not currently active.
+									if ( 'custom' !== $active_preset ) {
+										printf(
+											'<option value="custom" data-description="%s">%s</option>',
+											esc_attr__( 'You have customized the color settings', 'inline-context' ),
+											esc_html__( 'Custom', 'inline-context' )
+										);
+									}
+									?>
+								</select>
+								<p class="description" id="inline_context_preset_description" style="margin-top: 8px;"></p>
+							</td>
+						</tr>
+					</table>
+
+					<p class="submit" style="margin-top: 0; padding-top: 0;">
+						<input type="submit" name="inline_context_apply_preset" class="button button-secondary" value="<?php esc_attr_e( 'Apply Preset', 'inline-context' ); ?>">
+					</p>
+				</form>
+			</div>
 
 			<form action="options.php" method="post">
 				<?php
@@ -802,6 +1095,63 @@ function inline_context_render_settings_page() {
 			<?php inline_context_render_uninstall_tab(); ?>
 		<?php endif; ?>
 	</div>
+	<?php
+}
+
+/**
+ * Render the Import/Export tab content
+ */
+function inline_context_render_import_export_tab() {
+	?>
+
+	<?php settings_errors( 'inline_context_messages' ); ?>
+
+	<h2><?php esc_html_e( 'Export Settings', 'inline-context' ); ?></h2>
+	<p><?php esc_html_e( 'Export your plugin settings as a JSON file. This includes all display, styling, and general settings, but does not include your notes or categories.', 'inline-context' ); ?></p>
+
+	<form method="post" action="">
+		<?php wp_nonce_field( 'inline_context_export_settings' ); ?>
+		<p class="submit">
+			<input type="submit" name="inline_context_export_settings" class="button button-primary" value="<?php esc_attr_e( 'Export Settings', 'inline-context' ); ?>">
+		</p>
+	</form>
+
+	<hr style="margin: 30px 0;">
+
+	<h2><?php esc_html_e( 'Import Settings', 'inline-context' ); ?></h2>
+	<p><?php esc_html_e( 'Import plugin settings from a previously exported JSON file. This will overwrite your current settings.', 'inline-context' ); ?></p>
+
+	<div class="notice notice-warning inline" style="margin: 20px 0;">
+		<p>
+			<strong><?php esc_html_e( 'Warning:', 'inline-context' ); ?></strong>
+			<?php esc_html_e( 'Importing will replace all current settings. Consider exporting your current settings first as a backup.', 'inline-context' ); ?>
+		</p>
+	</div>
+
+	<form method="post" action="" enctype="multipart/form-data">
+		<?php wp_nonce_field( 'inline_context_import_settings' ); ?>
+		<table class="form-table" role="presentation">
+			<tbody>
+				<tr>
+					<th scope="row">
+						<label for="inline_context_import_file">
+							<?php esc_html_e( 'Select File', 'inline-context' ); ?>
+						</label>
+					</th>
+					<td>
+						<input type="file" name="inline_context_import_file" id="inline_context_import_file" accept=".json" required>
+						<p class="description">
+							<?php esc_html_e( 'Choose a JSON file exported from Inline Context plugin.', 'inline-context' ); ?>
+						</p>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<p class="submit">
+			<input type="submit" name="inline_context_import_settings" class="button button-primary" value="<?php esc_attr_e( 'Import Settings', 'inline-context' ); ?>">
+		</p>
+	</form>
+
 	<?php
 }
 
@@ -1036,6 +1386,49 @@ function inline_context_admin_scripts() {
 
 			// Update visibility immediately on page load
 			updateHoverOptionVisibility();
+
+			// Preset description updater
+			const presetSelect = document.getElementById('inline_context_preset_select');
+			const presetDescription = document.getElementById('inline_context_preset_description');
+
+			if (presetSelect && presetDescription) {
+				// Store the initial preset selection (to detect if custom is active)
+				const initialPreset = presetSelect.value;
+
+				const updatePresetDescription = function() {
+					const selectedOption = presetSelect.options[presetSelect.selectedIndex];
+					if (selectedOption) {
+						presetDescription.textContent = selectedOption.getAttribute('data-description') || '';
+					}
+				};
+
+				presetSelect.addEventListener('change', updatePresetDescription);
+				updatePresetDescription(); // Set initial description
+
+				// Warning when applying preset over custom settings
+				const presetForm = presetSelect.closest('form');
+				if (presetForm) {
+					presetForm.addEventListener('submit', function(e) {
+						const selectedPreset = presetSelect.value;
+
+						// If currently on Custom and user is applying a preset, warn them
+						if (initialPreset === 'custom' && selectedPreset !== 'custom') {
+							const confirmed = confirm(
+								<?php
+								echo wp_json_encode(
+									__( 'Your custom settings will be lost. Are you sure you want to apply this preset?', 'inline-context' )
+								);
+								?>
+							);
+
+							if (!confirmed) {
+								e.preventDefault();
+								return false;
+							}
+						}
+					});
+				}
+			}
 		});
 	";
 

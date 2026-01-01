@@ -20,6 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Inline_Context_Taxonomy_Meta {
 
+
+
 	/**
 	 * Initialize taxonomy meta functionality.
 	 */
@@ -175,7 +177,8 @@ class Inline_Context_Taxonomy_Meta {
 	 * @param WP_Term $term Current taxonomy term object.
 	 * @param string  $taxonomy Current taxonomy slug.
 	 */
-	public function edit_category_fields( $term, $taxonomy ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
+	public function edit_category_fields( $term, $taxonomy ) {
+	 // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Required by WordPress hook signature.
 		$icon_closed = get_term_meta( $term->term_id, 'icon_closed', true );
 		$icon_open   = get_term_meta( $term->term_id, 'icon_open', true );
 		$color       = get_term_meta( $term->term_id, 'color', true );
@@ -255,10 +258,13 @@ class Inline_Context_Taxonomy_Meta {
 	 * @param int $term_id  Term ID.
 	 * @param int $tt_id    Term taxonomy ID.
 	 */
-	public function save_category_meta( $term_id, $tt_id ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
+	public function save_category_meta( $term_id, $tt_id ) {
+	 // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Required by WordPress hook.
 		// Verify nonce.
-		if ( ! isset( $_POST['inline_context_category_meta_nonce'] ) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['inline_context_category_meta_nonce'] ) ), 'inline_context_category_meta' ) ) {
+		if (
+			! isset( $_POST['inline_context_category_meta_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['inline_context_category_meta_nonce'] ) ), 'inline_context_category_meta' )
+		) {
 			return;
 		}
 
