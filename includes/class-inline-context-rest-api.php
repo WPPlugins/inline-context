@@ -171,7 +171,9 @@ class Inline_Context_REST_API {
 				'id'                      => $post->ID,
 				'title'                   => $post->post_title,
 				'content'                 => $post->post_content,
-				'excerpt'                 => wp_trim_words( wp_strip_all_tags( $post->post_content ), 20 ),
+				// Pass the ellipsis explicitly: wp_trim_words() otherwise appends the
+				// literal entity &hellip;, which the editor renders as text, not as a character.
+				'excerpt'                 => wp_trim_words( wp_strip_all_tags( $post->post_content ), 20, ' …' ),
 				'inline_context_category' => $category_ids,
 				'is_reusable'             => $is_reusable,
 			);

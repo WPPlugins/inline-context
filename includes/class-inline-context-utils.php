@@ -334,6 +334,11 @@ class Inline_Context_Utils {
 		$icon_placement       = get_option( 'inline_context_icon_placement', 'middle' );
 		$css_placement_map    = array(
 			'top'    => 'text-top',    // Align with top of parent's font.
+			// Not the CSS keyword `middle`: that aligns the icon's midpoint to the
+			// baseline plus half the *x-height*, which lands well below the optical
+			// centre of capitalised text and drifts further as the font grows
+			// (measured 0.090em low, against 0.040em high for this value). See the
+			// Unreleased entry in changelog.txt before changing this back.
 			'middle' => '0.05em',      // Visually centered with text.
 			'bottom' => '-0.15em',     // Slightly below middle, above baseline.
 		);

@@ -4,7 +4,7 @@ Tags: footnotes, tooltip, glossary, annotations, sidenotes
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.2
+Stable tag: 2.8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,17 @@ Yes. You can type any Dashicon class name to use all 300+ icons.
 9. Underlined link style shown as a tooltip.
 
 == Changelog ==
+
+= 2.8.3 - October 17, 2026 =
+* FIX: The editor popover opened at the far left of the screen instead of next to the text it belongs to, on WordPress 6.3 and later
+* FIX: Reusable notes showed a formatting toolbar over content that cannot be edited there; the panel now reads as the preview it is
+* FIX: Cmd+Shift+I did nothing when the cursor was inside an existing note. It now opens that note, as well as creating one from a selection
+* IMPROVED: The two links in the reusable-note panel each carry an icon, so it is clear which one opens a new tab and which copies to the clipboard
+* FIX: The note editor's help text showed the literal characters &lt;/&gt; instead of the code icon `</>` it was describing
+* FIX: Note excerpts in the editor's "search existing notes" panel ended in &hellip; instead of an ellipsis; the same escape sequence was also returned by the Abilities API
+* FIX: Icon placement "middle" in the repository now matches the value WordPress.org has shipped since 2.7.2, so the released plugin and the source agree. Nothing changes in how notes look
+* DEV: New tooling for contributors - a one-command local WordPress environment, a demo-content seeder, a screenshot capture script, and an SVG source for the plugin banner
+* DEV: The canonical repository moved to Codeberg
 
 = 2.8.2 - August 27, 2026 =
 * FIX: The "Notes" fallback section could stay visible at the bottom of posts, with clicks on a note jumping down to it instead of expanding in place. The frontend script tied its startup to DOMContentLoaded, so it never ran when a caching or optimization plugin deferred, delayed or combined the bundle until after that event had already fired

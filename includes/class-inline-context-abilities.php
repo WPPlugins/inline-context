@@ -525,7 +525,8 @@ class Inline_Context_Abilities {
 				'id'          => $post->ID,
 				'title'       => $post->post_title,
 				'content'     => $post->post_content,
-				'excerpt'     => wp_trim_words( wp_strip_all_tags( $post->post_content ), 20 ),
+				// Explicit ellipsis; the default appends the literal entity &hellip;.
+				'excerpt'     => wp_trim_words( wp_strip_all_tags( $post->post_content ), 20, ' …' ),
 				'is_reusable' => $is_reusable,
 				'category'    => $category_name,
 			);

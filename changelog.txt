@@ -3,6 +3,66 @@
 This file contains the complete changelog for all versions of the Inline Context plugin.
 For major version highlights, see README.md and readme.txt.
 
+## Version 2.8.3 - October 17, 2026
+
+* FIX: The editor popover opened at the far left of the screen instead of beside
+  the text it belongs to. The anchor was read from the top document, but since
+  WordPress 6.3 the editor canvas is an iframe and the selection lives inside
+  it, so no position was found and the popover fell back to its default spot.
+  Sites on WordPress 6.0 to 6.2 have no canvas iframe and were unaffected.
+* FIX: A reusable note is shown in the popover but edited at its source, so the
+  field is read-only - yet the full formatting toolbar sat above it, looking
+  active and doing nothing. The toolbar is hidden and the content is styled as
+  the preview it is.
+* FIX: Cmd+Shift+I did nothing when the cursor sat inside an existing note. It
+  required a text selection, so clicking into a note and pressing it appeared
+  broken rather than being the wrong shortcut. It now opens the note under the
+  cursor as well as creating one from a selection; Cmd+Shift+K is unchanged.
+* IMPROVED: The "Edit source note" and "Copy link to this note" links in the
+  reusable-note panel each carry an icon now. One opens a new tab and the other
+  copies to the clipboard; an arrow on one and nothing on the other only looked
+  inconsistent without saying which was which. The arrow also left the
+  translatable string, where it could not be flipped for right-to-left reading.
+* FIX: The note editor's help text showed the literal characters &lt;/&gt; where
+  it meant to show `</>`. The entity was written into a JavaScript string, and
+  JSX does not decode entities there the way it does in markup, so every editor
+  displayed the escape sequence rather than the code icon it names.
+* FIX: Note excerpts in the editor's "search existing notes" panel ended in
+  &hellip; instead of an ellipsis. wp_trim_words() appends that entity by
+  default and the result is rendered as text. Both call sites now pass the
+  character explicitly: the REST search endpoint, and the Abilities API, which
+  was handing the same escape sequence to AI clients.
+* FIX: Icon placement "middle" now matches what WordPress.org has actually been
+  serving since 2.7.2. The 2.7.3 entry below claims the value was reverted to the
+  CSS keyword `middle`, and it was in git, but that change never reached the
+  WordPress.org release - trunk and every tag from 2.7.3 through 2.8.2 kept
+  `0.05em`. The discrepancy surfaced when git was reconciled with the published
+  2.8.2 release in October 2026.
+* NOTE: `0.05em` is kept rather than the keyword because it is the better value,
+  not merely the shipped one. `vertical-align: middle` aligns the icon's midpoint
+  to the baseline plus half the x-height; since x-height is far below cap height,
+  the icon reads low for capitalised text and the error grows with font size.
+  Measured in Twenty Twenty-Five at 48px: the keyword sits 4.3px (0.090em) below
+  the optical centre, `0.05em` sits 1.9px (0.040em) above it. The trade-off is
+  that `0.05em` is a fixed offset and does not adapt to fonts with unusual
+  metrics, which is what the 2.7.3 note meant by cross-theme compatibility.
+* FIX: The SCSS fallback for `--wp--custom--inline-context--icon-placement` now
+  matches the PHP default, so both agree when the variable is absent.
+* NOTE: Neither icon-placement change alters how the plugin looks. WordPress.org
+  has shipped `0.05em` since 2.7.2; it was the repository that was out of step.
+* DEV: Added a `@wordpress/env` configuration and `npm run env:*` scripts for a
+  one-command local WordPress environment.
+* DEV: Added `bin/seed-demo-content.php` (`npm run env:seed`), which seeds that
+  environment with a long-form demo article, and `bin/screenshots.js`
+  (`npm run env:screenshots`), which recaptures all nine WordPress.org
+  screenshots from it in one pass.
+* DEV: The plugin banner now has an SVG source in `assets-src/` and a render
+  script, replacing artwork that existed only as PNGs - which is how a
+  missing-glyph box for an emoji came to ship on the plugin page.
+* DEV: The canonical repository moved to https://codeberg.org/joop/inline-context
+  and every in-repo URL moved with it.
+* DEV: `uninstall.php` now removes every plugin option, not just three of them.
+
 ## Version 2.8.2 - August 27, 2026
 
 * FIX: The "Notes" fallback section could stay visible at the bottom of posts, and clicking a

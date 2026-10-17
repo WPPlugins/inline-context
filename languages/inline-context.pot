@@ -1,22 +1,22 @@
-# Copyright (C) 2025 Joop Laan
+# Copyright (C) 2026 Joop Laan
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Inline Context 2.7.1\n"
+"Project-Id-Version: Inline Context 2.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-context\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-30T06:02:55+00:00\n"
+"POT-Creation-Date: 2026-10-17T07:49:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: inline-context\n"
 
 #. Plugin Name of the plugin
 #: inline-context.php
-#: admin-settings.php:114
+#: admin-settings.php:116
 #: includes/class-inline-context-abilities.php:48
 #: build/index.js:2
 #: src/index.js:33
@@ -43,639 +43,663 @@ msgstr ""
 msgid "https://profiles.wordpress.org/joop/"
 msgstr ""
 
-#: admin-settings.php:56
+#: admin-settings.php:57
 msgid "Import file not found."
 msgstr ""
 
-#: admin-settings.php:64
+#: admin-settings.php:65
 msgid "Could not read import file."
 msgstr ""
 
-#: admin-settings.php:71
+#: admin-settings.php:72
 msgid "Invalid JSON format in import file."
 msgstr ""
 
-#: admin-settings.php:76
+#: admin-settings.php:77
 msgid "This does not appear to be a valid Inline Context settings file."
 msgstr ""
 
-#: admin-settings.php:102
+#: admin-settings.php:104
 msgid "No valid settings found in import file."
 msgstr ""
 
-#: admin-settings.php:113
+#: admin-settings.php:115
 msgid "Inline Context Settings"
 msgstr ""
 
-#: admin-settings.php:147
+#: admin-settings.php:149
 msgid "Please select a file to import."
 msgstr ""
 
-#: admin-settings.php:166
+#: admin-settings.php:168
 msgid "Settings imported successfully!"
 msgstr ""
 
-#: admin-settings.php:271
+#: admin-settings.php:284
 msgid "Trigger Link Styling"
 msgstr ""
 
-#: admin-settings.php:278
+#: admin-settings.php:291
 msgid "Pill Style Settings"
 msgstr ""
 
-#: admin-settings.php:285
+#: admin-settings.php:298
 msgid "Note Appearance"
 msgstr ""
 
-#: admin-settings.php:292
+#: admin-settings.php:305
 msgid "Chevron Icon"
 msgstr ""
 
-#: admin-settings.php:300
+#: admin-settings.php:313
 msgid "Inline Mode Specific"
 msgstr ""
 
-#: admin-settings.php:308
+#: admin-settings.php:321
 msgid "Scroll Margin"
 msgstr ""
 
-#: admin-settings.php:311
+#: admin-settings.php:324
 msgid "Space from top of screen when jumping to anchor links. Useful for fixed headers."
 msgstr ""
 
-#: admin-settings.php:314
-#: admin-settings.php:517
+#: admin-settings.php:327
+#: admin-settings.php:530
 msgid "Hover Color"
 msgstr ""
 
-#: admin-settings.php:317
+#: admin-settings.php:330
 msgid "Text color when hovering over the link."
 msgstr ""
 
-#: admin-settings.php:320
+#: admin-settings.php:333
 msgid "Focus Color"
 msgstr ""
 
-#: admin-settings.php:323
+#: admin-settings.php:336
 msgid "Text color when the link is focused (keyboard navigation)."
 msgstr ""
 
-#: admin-settings.php:326
+#: admin-settings.php:339
 msgid "Focus Border Color"
 msgstr ""
 
-#: admin-settings.php:329
+#: admin-settings.php:342
 msgid "Border color of the focus outline (accessibility feature)."
 msgstr ""
 
-#: admin-settings.php:332
+#: admin-settings.php:345
 msgid "Open State Color"
 msgstr ""
 
-#: admin-settings.php:335
+#: admin-settings.php:348
 msgid "Text color when the note is currently revealed."
 msgstr ""
 
-#: admin-settings.php:358
-#: admin-settings.php:444
+#: admin-settings.php:371
+#: admin-settings.php:457
 msgid "Border Color"
 msgstr ""
 
-#: admin-settings.php:361
+#: admin-settings.php:374
 msgid "Color of the border around the link button."
 msgstr ""
 
-#: admin-settings.php:364
+#: admin-settings.php:377
 msgid "Border Width"
 msgstr ""
 
-#: admin-settings.php:367
+#: admin-settings.php:380
 msgid "Thickness of the border. Use 0 for no border."
 msgstr ""
 
-#: admin-settings.php:370
-#: admin-settings.php:450
+#: admin-settings.php:383
+#: admin-settings.php:463
 msgid "Border Radius"
 msgstr ""
 
-#: admin-settings.php:373
+#: admin-settings.php:386
 msgid "Roundness of corners. Higher values create more rounded pills."
 msgstr ""
 
-#: admin-settings.php:376
-#: admin-settings.php:426
+#: admin-settings.php:389
+#: admin-settings.php:439
 msgid "Vertical Padding"
 msgstr ""
 
-#: admin-settings.php:379
+#: admin-settings.php:392
 msgid "Internal spacing at top and bottom of the link button."
 msgstr ""
 
-#: admin-settings.php:382
-#: admin-settings.php:432
+#: admin-settings.php:395
+#: admin-settings.php:445
 msgid "Horizontal Padding"
 msgstr ""
 
-#: admin-settings.php:385
+#: admin-settings.php:398
 msgid "Internal spacing at left and right of the link button."
 msgstr ""
 
-#: admin-settings.php:388
-#: admin-settings.php:438
+#: admin-settings.php:401
+#: admin-settings.php:451
 msgid "Background Color"
 msgstr ""
 
-#: admin-settings.php:391
+#: admin-settings.php:404
 msgid "Background color of the link button."
 msgstr ""
 
-#: admin-settings.php:394
+#: admin-settings.php:407
 msgid "Hover Background Color"
 msgstr ""
 
-#: admin-settings.php:397
+#: admin-settings.php:410
 msgid "Background color when hovering. Supports HEX (#FFF0D6), RGB (rgb(255,240,214)), or RGBA with transparency (rgba(212,133,10,0.08))."
 msgstr ""
 
-#: admin-settings.php:400
+#: admin-settings.php:413
 msgid "Hover Border Color"
 msgstr ""
 
-#: admin-settings.php:403
+#: admin-settings.php:416
 msgid "Border color when hovering over the link button."
 msgstr ""
 
-#: admin-settings.php:429
+#: admin-settings.php:442
 msgid "Internal spacing at top and bottom of note content."
 msgstr ""
 
-#: admin-settings.php:435
+#: admin-settings.php:448
 msgid "Internal spacing at left and right of note content."
 msgstr ""
 
-#: admin-settings.php:441
+#: admin-settings.php:454
 msgid "Background color of the note block."
 msgstr ""
 
-#: admin-settings.php:447
+#: admin-settings.php:460
 msgid "Color of the border around the note."
 msgstr ""
 
-#: admin-settings.php:453
+#: admin-settings.php:466
 msgid "Roundness of note corners. Use 0px for square corners."
 msgstr ""
 
-#: admin-settings.php:456
+#: admin-settings.php:469
 msgid "Box Shadow"
 msgstr ""
 
-#: admin-settings.php:459
+#: admin-settings.php:472
 msgid "Drop shadow effect. Use CSS box-shadow format. Tooltips use enhanced shadow."
 msgstr ""
 
-#: admin-settings.php:462
+#: admin-settings.php:475
 msgid "Font Size"
 msgstr ""
 
-#: admin-settings.php:465
+#: admin-settings.php:478
 msgid "Text size within the note. Use em or px units."
 msgstr ""
 
-#: admin-settings.php:468
+#: admin-settings.php:481
 msgid "Text Color"
 msgstr ""
 
-#: admin-settings.php:471
+#: admin-settings.php:484
 msgid "Color of text within the note. Use color keywords, hex codes, or \"inherit\" to use the default text color."
 msgstr ""
 
-#: admin-settings.php:474
+#: admin-settings.php:487
 msgid "Link Color"
 msgstr ""
 
-#: admin-settings.php:477
+#: admin-settings.php:490
 msgid "Color of links within the note content."
 msgstr ""
 
-#: admin-settings.php:480
+#: admin-settings.php:493
 msgid "Link Underline"
 msgstr ""
 
-#: admin-settings.php:487
+#: admin-settings.php:500
 msgid "Whether links in notes should be underlined."
 msgstr ""
 
-#: admin-settings.php:511
+#: admin-settings.php:524
 msgid "Default Color"
 msgstr ""
 
-#: admin-settings.php:514
+#: admin-settings.php:527
 msgid "Color of the chevron in its normal state."
 msgstr ""
 
-#: admin-settings.php:520
+#: admin-settings.php:533
 msgid "Color of the chevron when hovering over the link."
 msgstr ""
 
-#: admin-settings.php:523
+#: admin-settings.php:536
 msgid "Size"
 msgstr ""
 
-#: admin-settings.php:526
+#: admin-settings.php:539
 msgid "Size of the chevron icon relative to text."
 msgstr ""
 
-#: admin-settings.php:529
+#: admin-settings.php:542
 msgid "Left Margin"
 msgstr ""
 
-#: admin-settings.php:532
-msgid "Space between the link text and the chevron."
+#: admin-settings.php:545
+msgid "Space between the link text and the icon."
 msgstr ""
 
-#: admin-settings.php:535
+#: admin-settings.php:548
+msgid "Right Margin"
+msgstr ""
+
+#: admin-settings.php:551
+msgid "Space after the icon."
+msgstr ""
+
+#: admin-settings.php:554
 msgid "Opacity"
 msgstr ""
 
-#: admin-settings.php:538
+#: admin-settings.php:557
 msgid "Transparency in normal state (0 = invisible, 1 = solid)."
 msgstr ""
 
-#: admin-settings.php:541
+#: admin-settings.php:560
 msgid "Hover Opacity"
 msgstr ""
 
-#: admin-settings.php:544
+#: admin-settings.php:563
 msgid "Transparency when hovering (0 = invisible, 1 = solid)."
 msgstr ""
 
-#: admin-settings.php:567
+#: admin-settings.php:586
 msgid "Vertical Margin"
 msgstr ""
 
-#: admin-settings.php:570
+#: admin-settings.php:589
 msgid "Space above and below the inline note block. Not used in tooltip mode."
 msgstr ""
 
-#: admin-settings.php:573
+#: admin-settings.php:592
 msgid "Accent Bar Width"
 msgstr ""
 
-#: admin-settings.php:576
+#: admin-settings.php:595
 msgid "Width of the colored accent bar on the left side. Not used in tooltip mode."
 msgstr ""
 
-#: admin-settings.php:579
+#: admin-settings.php:598
 msgid "Accent Bar Color"
 msgstr ""
 
-#: admin-settings.php:582
+#: admin-settings.php:601
 msgid "Color of the accent bar on the left side. Not used in tooltip mode."
 msgstr ""
 
-#: admin-settings.php:701
+#: admin-settings.php:720
 msgid "Customize how trigger links appear. These settings apply to both inline and tooltip display modes. Note: Some settings apply only to specific link styles."
 msgstr ""
 
-#: admin-settings.php:708
+#: admin-settings.php:727
 msgid "These settings only apply when the \"Pill\" link style is selected in the General tab."
 msgstr ""
 
-#: admin-settings.php:715
+#: admin-settings.php:734
 msgid "Customize the appearance of note content. These settings apply to both inline notes and tooltips."
 msgstr ""
 
-#: admin-settings.php:722
+#: admin-settings.php:741
 msgid "These settings only apply when Display Mode is set to \"Inline notes\". They are not used in tooltip mode."
 msgstr ""
 
-#: admin-settings.php:729
+#: admin-settings.php:748
 msgid "Customize the chevron icon that appears next to trigger links. These settings apply to both display modes."
 msgstr ""
 
-#: admin-settings.php:793
+#: admin-settings.php:812
 msgid "Styling settings have been reset to defaults."
 msgstr ""
 
 #. translators: %s: preset name
-#: admin-settings.php:815
+#: admin-settings.php:834
 #, php-format
 msgid "Preset \"%s\" applied successfully."
 msgstr ""
 
-#: admin-settings.php:824
+#: admin-settings.php:843
 msgid "Invalid preset selected."
 msgstr ""
 
-#: admin-settings.php:832
+#: admin-settings.php:851
 msgid "General"
 msgstr ""
 
-#: admin-settings.php:833
+#: admin-settings.php:852
 msgid "Styling"
 msgstr ""
 
-#: admin-settings.php:834
+#: admin-settings.php:853
 msgid "Import/Export"
 msgstr ""
 
-#: admin-settings.php:835
+#: admin-settings.php:854
 msgid "Uninstall"
 msgstr ""
 
-#: admin-settings.php:871
+#: admin-settings.php:890
 msgid "Display Settings"
 msgstr ""
 
-#: admin-settings.php:872
+#: admin-settings.php:891
 msgid "Choose how inline context notes appear to your visitors on the frontend."
 msgstr ""
 
-#: admin-settings.php:880
-#: admin-settings.php:885
+#: admin-settings.php:899
+#: admin-settings.php:904
 msgid "Display Mode"
 msgstr ""
 
-#: admin-settings.php:892
+#: admin-settings.php:911
 msgid "Show notes as inline note (default)"
 msgstr ""
 
-#: admin-settings.php:897
+#: admin-settings.php:916
 msgid "Show notes as tooltips"
 msgstr ""
 
-#: admin-settings.php:900
+#: admin-settings.php:919
 msgid "Inline notes expand below the trigger link when clicked. Tooltips appear as a popup near the trigger link when clicked or activated with keyboard."
 msgstr ""
 
-#: admin-settings.php:905
+#: admin-settings.php:924
 msgid "Also display the tooltip on mouse hover"
 msgstr ""
 
-#: admin-settings.php:908
+#: admin-settings.php:927
 msgid "When enabled, tooltips will appear when hovering over the link, in addition to click/keyboard activation."
 msgstr ""
 
-#: admin-settings.php:916
-#: admin-settings.php:921
+#: admin-settings.php:935
+#: admin-settings.php:940
 msgid "Link Style"
 msgstr ""
 
-#: admin-settings.php:928
+#: admin-settings.php:947
 msgid "Text style (default) - Link appears as regular text with a subtle indicator"
 msgstr ""
 
-#: admin-settings.php:933
+#: admin-settings.php:952
 msgid "Pill style - Link appears as a button-like element with border and background"
 msgstr ""
 
-#: admin-settings.php:936
+#: admin-settings.php:955
 msgid "Choose how trigger links appear in your content. The pill style makes links more prominent. You can customize the appearance of each style in the Styling tab."
 msgstr ""
 
-#: admin-settings.php:943
-#: admin-settings.php:948
+#: admin-settings.php:962
+#: admin-settings.php:967
 msgid "Icon Placement"
 msgstr ""
 
-#: admin-settings.php:955
+#: admin-settings.php:974
 msgid "Top - Icon appears above the text baseline (superscript)"
 msgstr ""
 
-#: admin-settings.php:960
+#: admin-settings.php:979
 msgid "Middle - Icon aligns with text center (default)"
 msgstr ""
 
-#: admin-settings.php:965
+#: admin-settings.php:984
 msgid "Bottom - Icon appears below the text baseline (subscript)"
 msgstr ""
 
-#: admin-settings.php:968
-msgid "Controls the vertical position of both the chevron icon and category icons. This setting applies consistently to all icon types."
+#: admin-settings.php:987
+msgid "Controls the vertical position of both the chevron icon and category icons. Only applies to the Text link style."
 msgstr ""
 
-#: admin-settings.php:974
+#: admin-settings.php:993
 msgid "Animations"
 msgstr ""
 
-#: admin-settings.php:979
+#: admin-settings.php:998
 msgid "Enable subtle animations when notes appear"
 msgstr ""
 
-#: admin-settings.php:982
+#: admin-settings.php:1001
 msgid "When enabled, notes will smoothly fade and slide in. When disabled, notes appear instantly. Always respects user preference for reduced motion."
 msgstr ""
 
-#: admin-settings.php:989
-#: admin-settings.php:1074
+#: admin-settings.php:1007
+msgid "Images in notes"
+msgstr ""
+
+#: admin-settings.php:1012
+msgid "Allow editors to embed images inside inline context notes"
+msgstr ""
+
+#: admin-settings.php:1015
+msgid "When enabled, the note editor shows an image button that opens the WordPress Media Library. Images are sized to fit the note (smaller in tooltip mode). Disable to lock notes down to text-only formatting."
+msgstr ""
+
+#: admin-settings.php:1022
+#: admin-settings.php:1107
 msgid "Save Changes"
 msgstr ""
 
-#: admin-settings.php:997
+#: admin-settings.php:1030
 msgid "Customize the appearance of inline context notes. Settings are organized by what they apply to: both display modes, or inline mode only."
 msgstr ""
 
-#: admin-settings.php:1000
+#: admin-settings.php:1033
 msgid "Color Presets"
 msgstr ""
 
-#: admin-settings.php:1001
+#: admin-settings.php:1034
 msgid "Choose a pre-designed color scheme as a starting point. After applying a preset, you can customize any individual setting below."
 msgstr ""
 
-#: admin-settings.php:1010
+#: admin-settings.php:1043
 msgid "Select Preset"
 msgstr ""
 
-#: admin-settings.php:1030
-#: admin-settings.php:1050
+#: admin-settings.php:1063
+#: admin-settings.php:1083
 msgid "You have customized the color settings"
 msgstr ""
 
-#: admin-settings.php:1031
-#: admin-settings.php:1051
+#: admin-settings.php:1064
+#: admin-settings.php:1084
 msgid "Custom"
 msgstr ""
 
-#: admin-settings.php:1062
+#: admin-settings.php:1095
 msgid "Apply Preset"
 msgstr ""
 
-#: admin-settings.php:1080
+#: admin-settings.php:1113
 msgid "Reset Styles"
 msgstr ""
 
-#: admin-settings.php:1081
+#: admin-settings.php:1114
 msgid "Reset all styling options above to their default values."
 msgstr ""
 
-#: admin-settings.php:1083
+#: admin-settings.php:1116
 msgid "Are you sure you want to reset all styling settings to defaults? This cannot be undone."
 msgstr ""
 
-#: admin-settings.php:1087
+#: admin-settings.php:1120
 msgid "Reset to Defaults"
 msgstr ""
 
-#: admin-settings.php:1090
+#: admin-settings.php:1123
 msgid "This will reset colors, spacing, borders, and all other styling options to the plugin defaults."
 msgstr ""
 
-#: admin-settings.php:1109
-#: admin-settings.php:1115
+#: admin-settings.php:1142
+#: admin-settings.php:1148
 msgid "Export Settings"
 msgstr ""
 
-#: admin-settings.php:1110
+#: admin-settings.php:1143
 msgid "Export your plugin settings as a JSON file. This includes all display, styling, and general settings, but does not include your notes or categories."
 msgstr ""
 
-#: admin-settings.php:1121
-#: admin-settings.php:1151
+#: admin-settings.php:1154
+#: admin-settings.php:1184
 msgid "Import Settings"
 msgstr ""
 
-#: admin-settings.php:1122
+#: admin-settings.php:1155
 msgid "Import plugin settings from a previously exported JSON file. This will overwrite your current settings."
 msgstr ""
 
-#: admin-settings.php:1126
-#: admin-settings.php:1293
+#: admin-settings.php:1159
+#: admin-settings.php:1326
 msgid "Warning:"
 msgstr ""
 
-#: admin-settings.php:1127
+#: admin-settings.php:1160
 msgid "Importing will replace all current settings. Consider exporting your current settings first as a backup."
 msgstr ""
 
-#: admin-settings.php:1138
+#: admin-settings.php:1171
 msgid "Select File"
 msgstr ""
 
-#: admin-settings.php:1144
+#: admin-settings.php:1177
 msgid "Choose a JSON file exported from Inline Context plugin."
 msgstr ""
 
-#: admin-settings.php:1192
+#: admin-settings.php:1225
 msgid "Important:"
 msgstr ""
 
-#: admin-settings.php:1193
+#: admin-settings.php:1226
 msgid "These settings determine what happens when you delete this plugin from WordPress."
 msgstr ""
 
-#: admin-settings.php:1204
+#: admin-settings.php:1237
 msgid "Current Usage"
 msgstr ""
 
-#: admin-settings.php:1209
+#: admin-settings.php:1242
 msgid "note"
 msgid_plural "notes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin-settings.php:1213
+#: admin-settings.php:1246
 msgid "post with inline context links"
 msgid_plural "posts with inline context links"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin-settings.php:1218
+#: admin-settings.php:1251
 msgid "View list of posts"
 msgstr ""
 
-#: admin-settings.php:1224
+#: admin-settings.php:1257
 msgid "(no title)"
 msgstr ""
 
 #. translators: %s: number of additional posts
-#: admin-settings.php:1240
+#: admin-settings.php:1273
 #, php-format
 msgid "...and %s more"
 msgstr ""
 
-#: admin-settings.php:1252
+#: admin-settings.php:1285
 msgid "When Plugin is Deleted"
 msgstr ""
 
-#: admin-settings.php:1255
+#: admin-settings.php:1288
 msgid "The following will always be removed:"
 msgstr ""
 
-#: admin-settings.php:1257
+#: admin-settings.php:1290
 msgid "All stored notes (Custom Post Type data)"
 msgstr ""
 
-#: admin-settings.php:1258
+#: admin-settings.php:1291
 msgid "All note categories"
 msgstr ""
 
-#: admin-settings.php:1259
+#: admin-settings.php:1292
 msgid "Plugin settings and options"
 msgstr ""
 
-#: admin-settings.php:1266
+#: admin-settings.php:1299
 msgid "Clean Up Post Content"
 msgstr ""
 
-#: admin-settings.php:1277
+#: admin-settings.php:1310
 msgid "Remove inline context links from post content"
 msgstr ""
 
-#: admin-settings.php:1281
+#: admin-settings.php:1314
 msgid "If checked, when the plugin is deleted, all inline context links will be converted to plain text in your posts. The link text will remain, but the expandable functionality will be removed."
 msgstr ""
 
-#: admin-settings.php:1288
+#: admin-settings.php:1321
 msgid "⚠️ Important:"
 msgstr ""
 
-#: admin-settings.php:1289
+#: admin-settings.php:1322
 msgid "Always create a complete database backup before uninstalling with this option enabled. This operation modifies your post content and cannot be automatically reversed."
 msgstr ""
 
 #. translators: %s: number of posts
-#: admin-settings.php:1298
+#: admin-settings.php:1331
 #, php-format
 msgid "This will modify %s post in your database."
 msgid_plural "This will modify %s posts in your database."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin-settings.php:1311
+#: admin-settings.php:1344
 msgid "If unchecked, the links will remain in your content but will no longer be functional since the plugin code will be removed."
 msgstr ""
 
-#: admin-settings.php:1320
+#: admin-settings.php:1353
 msgid "Save Uninstall Settings"
 msgstr ""
 
-#: admin-settings.php:1326
+#: admin-settings.php:1359
 msgid "How Uninstall Works"
 msgstr ""
 
-#: admin-settings.php:1328
+#: admin-settings.php:1361
 msgid "Configure the settings above to choose whether to clean up post content."
 msgstr ""
 
-#: admin-settings.php:1329
+#: admin-settings.php:1362
 msgid "Deactivate the plugin (Plugins → Deactivate)."
 msgstr ""
 
-#: admin-settings.php:1330
+#: admin-settings.php:1363
 msgid "Delete the plugin (Plugins → Delete)."
 msgstr ""
 
-#: admin-settings.php:1331
+#: admin-settings.php:1364
 msgid "WordPress will automatically run the cleanup based on your settings above."
 msgstr ""
 
-#: admin-settings.php:1336
+#: admin-settings.php:1369
 msgid "Recommendation:"
 msgstr ""
 
-#: admin-settings.php:1337
+#: admin-settings.php:1370
 msgid "Before deleting the plugin, we recommend exporting your content as a backup. Go to Tools → Export in your WordPress admin."
+msgstr ""
+
+#: admin-settings.php:1448
+msgid "Your custom settings will be lost. Are you sure you want to apply this preset?"
 msgstr ""
 
 #: includes/class-inline-context-abilities.php:49
@@ -1052,42 +1076,42 @@ msgid "Post ID where the note is used"
 msgstr ""
 
 #: includes/class-inline-context-taxonomy-meta.php:121
-#: includes/class-inline-context-taxonomy-meta.php:195
+#: includes/class-inline-context-taxonomy-meta.php:194
 msgid "Icon (Closed State)"
 msgstr ""
 
 #. translators: %s: URL to Dashicons reference
 #: includes/class-inline-context-taxonomy-meta.php:132
-#: includes/class-inline-context-taxonomy-meta.php:207
+#: includes/class-inline-context-taxonomy-meta.php:206
 #, php-format
 msgid "Enter a Dashicon class (e.g., <code>dashicons-info</code>). See <a href=\"%s\" target=\"_blank\">Dashicons reference</a>."
 msgstr ""
 
 #: includes/class-inline-context-taxonomy-meta.php:144
-#: includes/class-inline-context-taxonomy-meta.php:220
+#: includes/class-inline-context-taxonomy-meta.php:219
 msgid "Icon (Open State)"
 msgstr ""
 
 #: includes/class-inline-context-taxonomy-meta.php:152
-#: includes/class-inline-context-taxonomy-meta.php:229
+#: includes/class-inline-context-taxonomy-meta.php:228
 msgid "Icon to display when the note is expanded."
 msgstr ""
 
 #: includes/class-inline-context-taxonomy-meta.php:161
-#: includes/class-inline-context-taxonomy-meta.php:239
+#: includes/class-inline-context-taxonomy-meta.php:238
 msgid "Icon Color"
 msgstr ""
 
 #: includes/class-inline-context-taxonomy-meta.php:168
-#: includes/class-inline-context-taxonomy-meta.php:248
+#: includes/class-inline-context-taxonomy-meta.php:247
 msgid "Color for the category icon."
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:304
+#: includes/class-inline-context-taxonomy-meta.php:302
 msgid "Icons"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:305
+#: includes/class-inline-context-taxonomy-meta.php:303
 msgid "Color"
 msgstr ""
 
@@ -1107,43 +1131,43 @@ msgstr ""
 msgid "Infocard"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:151
+#: includes/class-inline-context-utils.php:152
 msgid "Modern Blue (Default)"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:152
+#: includes/class-inline-context-utils.php:153
 msgid "Clean, professional look with blue accents"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:156
+#: includes/class-inline-context-utils.php:157
 msgid "Minimalist Gray"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:157
+#: includes/class-inline-context-utils.php:158
 msgid "Subtle, understated design in grayscale"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:194
+#: includes/class-inline-context-utils.php:196
 msgid "High Contrast"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:195
+#: includes/class-inline-context-utils.php:197
 msgid "Bold colors for maximum visibility and accessibility"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:232
+#: includes/class-inline-context-utils.php:235
 msgid "Warm Earth Tones"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:233
+#: includes/class-inline-context-utils.php:236
 msgid "Cozy, natural palette with browns and oranges"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:270
+#: includes/class-inline-context-utils.php:274
 msgid "Dark Mode"
 msgstr ""
 
-#: includes/class-inline-context-utils.php:271
+#: includes/class-inline-context-utils.php:275
 msgid "Dark theme with light text for reduced eye strain"
 msgstr ""
 
@@ -1169,25 +1193,37 @@ msgstr ""
 
 #: build/cpt-editor.js:1
 #: build/index.js:1
-#: src/components/QuillEditor.js:99
+#: src/components/QuillEditor.js:100
+msgid "Select or upload image"
+msgstr ""
+
+#: build/cpt-editor.js:1
+#: build/index.js:1
+#: src/components/QuillEditor.js:101
+msgid "Use this image"
+msgstr ""
+
+#: build/cpt-editor.js:1
+#: build/index.js:1
+#: src/components/QuillEditor.js:283
 msgid "HTML Source"
 msgstr ""
 
 #: build/cpt-editor.js:1
 #: build/index.js:1
-#: src/components/QuillEditor.js:110
+#: src/components/QuillEditor.js:294
 msgid "Back to Visual Editor"
 msgstr ""
 
 #: build/cpt-editor.js:1
 #: build/index.js:1
-#: src/components/QuillEditor.js:118
+#: src/components/QuillEditor.js:302
 msgid "Edit HTML source…"
 msgstr ""
 
 #: build/cpt-editor.js:1
 #: build/index.js:1
-#: src/components/QuillEditor.js:88
+#: src/components/QuillEditor.js:272
 msgid "Add inline context…"
 msgstr ""
 
@@ -1336,79 +1372,79 @@ msgid "Edit inline context at cursor"
 msgstr ""
 
 #: build/index.js:2
-#: src/edit.js:150
-#: src/edit.js:215
-#: src/edit.js:228
+#: src/edit.js:156
+#: src/edit.js:221
+#: src/edit.js:234
 msgid "Untitled Note"
 msgstr ""
 
 #. translators: %s: keyboard shortcut
 #: build/index.js:3
-#: src/edit.js:690
+#: src/edit.js:711
 #, js-format
 msgid "Inline context (%s)"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:716
+#: src/edit.js:737
 msgid "Inline context"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:767
+#: src/edit.js:788
 msgid "Reusable Note"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:773
+#: src/edit.js:794
 msgid "This note is marked as reusable and cannot be edited here. Changes must be made to the source note."
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:791
-msgid "Edit source note →"
+#: src/edit.js:813
+msgid "Edit source note"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:822
-#: src/edit.js:981
+#: src/edit.js:866
+#: src/edit.js:1026
 msgid "Link copied"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:828
-#: src/edit.js:987
+#: src/edit.js:872
+#: src/edit.js:1032
 msgid "Copying…"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:834
-#: src/edit.js:993
+#: src/edit.js:878
+#: src/edit.js:1038
 msgid "Copy link to this note"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:868
+#: src/edit.js:912
 msgid "← Create new note instead"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:942
+#: src/edit.js:987
 msgid "Hide Link Form"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:946
+#: src/edit.js:991
 msgid "Add Link"
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:1002
-msgid "Use the toolbar to format your inline context with bold, italic, links, and lists. Use \"Add Link\" for WordPress internal links, or click the code icon (&lt;/&gt;) to edit HTML source."
+#: src/edit.js:1047
+msgid "Use the toolbar to format your inline context with bold, italic, links, and lists. Use \"Add Link\" for WordPress internal links, or click the code icon (</>) to edit HTML source."
 msgstr ""
 
 #: build/index.js:3
-#: src/edit.js:1021
+#: src/edit.js:1066
 msgid "Or search reusable notes…"
 msgstr ""
 
