@@ -3,6 +3,30 @@
 This file contains the complete changelog for all versions of the Inline Context plugin.
 For major version highlights, see README.md and readme.txt.
 
+## Version 2.9.1 - October 19, 2026
+
+* FIX: Printing a page produces proper footnotes again: a number after each
+  phrase, and the notes themselves at the foot of the page, each with a link
+  back to where it was referenced.
+* FIX: The print styles had been trying to expand every note in place, which
+  could not work. The inline panel is built by the script when a reader opens a
+  note, so for any note nobody had clicked there was no element for CSS to
+  reveal. A printed page therefore carried whichever notes happened to be open
+  on screen and silently dropped the rest, under a row of [1] [2] markers
+  pointing at nothing. The endnotes section - rendered on the server for every
+  note, numbered, with a link back to the text - was already the right
+  apparatus; print now shows that instead. Nothing changes on screen: the
+  fallback stays hidden once the script has taken over.
+* FIX: The chevron printed alongside the footnote marker. Its own rule sets
+  `display: inline-block !important`, so the print rule hiding it never won.
+* FIX: A note opened on screen printed in its open-state colour. Printed
+  phrases now read as ordinary text, with only the footnote number setting them
+  apart.
+* FIX: The rule that greys category icons in print targeted a class this plugin
+  does not render, so it had never matched anything.
+* NOTE: Tooltip mode prints the same footnotes. The endnotes section does not
+  depend on the display mode.
+
 ## Version 2.9.0 - October 18, 2026
 
 * NEW: A Glossary block, and an `[inline_context_glossary]` shortcode that takes

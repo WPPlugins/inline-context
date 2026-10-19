@@ -4,7 +4,7 @@ Tags: footnotes, tooltip, glossary, annotations, sidenotes
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.9.0
+Stable tag: 2.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ Add the **Glossary** block to a page and those same notes are listed as a browsa
 * **Styling without CSS** - five WCAG 2.1 AA colour presets, plus live-preview control of colours, spacing, borders and shadows.
 * **Images in notes** - inserted straight from the Media Library.
 * **Deep links** - every note has its own anchor and opens automatically when someone follows that link.
-* **Print** - notes expand and number themselves as footnotes.
+* **Print** - every note becomes a numbered footnote, listed at the foot of the page with a link back to its place in the text.
 * **Keyboard shortcuts** - Cmd+Shift+I to insert, Cmd+Shift+K to edit the note under the cursor.
 * **Settings backup** - export and import your configuration as JSON.
 
@@ -126,6 +126,11 @@ On WordPress 7.1 and later the plugin ships a curated set of icons drawn as SVG 
 9. Underlined link style shown as a tooltip.
 
 == Changelog ==
+
+= 2.9.1 - October 19, 2026 =
+* FIX: Printing a page now produces real footnotes. Every note is numbered where it appears and printed at the foot of the page, with a link back to its place in the text
+* FIX: Printing used to show only the notes a reader happened to have open, and no list at all. The notes it could not show still got a number, pointing at nothing
+* FIX: The chevron no longer prints, and a note left open on screen no longer prints in its open-state colour
 
 = 2.9.0 - October 18, 2026 =
 * NEW: Glossary block, with an [inline_context_glossary] shortcode that takes the same options, listing your notes on a page you choose
