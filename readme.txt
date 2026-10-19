@@ -4,7 +4,7 @@ Tags: footnotes, tooltip, glossary, annotations, sidenotes
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.9.1
+Stable tag: 2.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,12 @@ On WordPress 7.1 and later the plugin ships a curated set of icons drawn as SVG 
 9. Underlined link style shown as a tooltip.
 
 == Changelog ==
+
+= 2.9.2 - October 19, 2026 =
+* SECURITY: The maintenance action that rebuilds note usage data could be triggered by a link alone. It now requires a nonce as well as the administrator capability, so another site cannot make an administrator run it by getting them to visit a page
+* FIX: Glossary entries always get a usable, unique anchor. Two notes sharing a title are numbered, and a title made only of punctuation no longer produces an empty id
+* FIX: A glossary no longer runs one database query per note to look up its category
+* NEW: Filter `inline_context_glossary_query_args` for capping or paging a glossary on sites with a great many notes
 
 = 2.9.1 - October 19, 2026 =
 * FIX: Printing a page now produces real footnotes. Every note is numbered where it appears and printed at the foot of the page, with a link back to its place in the text

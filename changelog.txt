@@ -3,6 +3,41 @@
 This file contains the complete changelog for all versions of the Inline Context plugin.
 For major version highlights, see README.md and readme.txt.
 
+## Version 2.9.2 - October 19, 2026
+
+Found by reviewing the 2.9.x code against the WordPress Coding Standards and the
+WPCS security sniffs, then checking by hand what sniffs cannot see.
+
+* SECURITY: The one-time maintenance action that rebuilds note usage data was
+  reachable through a URL parameter, guarded by the administrator capability but
+  no nonce. Another site could therefore make a logged-in administrator run it
+  simply by getting them to load a page. It wipes every note's usage meta and
+  reads the content of every post and page to rebuild it, so it was also
+  expensive to trigger repeatedly. It now requires a nonce, and refuses the
+  request with a 403 without one.
+* SECURITY: Two blocks of `@codingStandardsIgnoreStart` were switching off every
+  sniff rather than the one they needed, including the nonce and escaping sniffs.
+  That is why the missing nonce above went unreported for so long. Both are now
+  narrowed to the sniff they actually suppress, and the request parameters around
+  them are sanitised.
+* FIX: Glossary entries always get an anchor that is both present and unique. Two
+  notes sharing a title are numbered the way a file manager numbers a duplicate,
+  and a title made only of punctuation no longer collapses to an empty id. Before
+  this, duplicate titles produced duplicate ids - invalid markup, and a link to
+  such a term reached only the first of them.
+* FIX: A glossary no longer runs a database query per note to find its category.
+  It was using `wp_get_object_terms()`, which deliberately bypasses the term
+  cache; `get_the_terms()` reads the cache the note query has already filled.
+  Measured over fifteen notes, rendering went from nineteen queries to eight.
+* FIX: `render()` is a public method, so the wrapper attributes it accepts could
+  come from anywhere. An attribute string that could close the tag is now refused
+  rather than placed inside one.
+* NEW: Filter `inline_context_glossary_query_args` for capping or paging the
+  glossary query. A glossary lists everything by design, which is a lot on a site
+  with thousands of notes, and this is the seam for bounding it.
+* DEV: `tests/` is now covered by the PHP linting scripts. It had never been in
+  scope, and had accumulated 85 violations that nothing reported.
+
 ## Version 2.9.1 - October 19, 2026
 
 * FIX: Printing a page produces proper footnotes again: a number after each

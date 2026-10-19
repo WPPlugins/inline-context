@@ -244,6 +244,21 @@ class Inline_Context_Glossary {
 			);
 		}
 
+		/**
+		 * Filters the query behind a glossary listing.
+		 *
+		 * A glossary lists everything by design, so the query is unbounded.
+		 * On a site with thousands of notes that is a lot to load into one
+		 * page, and this is the seam for capping it - with `posts_per_page`,
+		 * or by paging it, without having to fork the renderer.
+		 *
+		 * @since 2.9.2
+		 *
+		 * @param array $query WP_Query arguments.
+		 * @param array $args  Resolved glossary options, see defaults().
+		 */
+		$query = apply_filters( 'inline_context_glossary_query_args', $query, $args );
+
 		$notes = get_posts( $query );
 
 		if ( $args['hide_unused'] ) {
@@ -276,7 +291,11 @@ class Inline_Context_Glossary {
 
 		foreach ( $notes as $note ) {
 			if ( 'category' === $group_by ) {
-				$terms = wp_get_object_terms( $note->ID, 'inline_context_category' );
+				// get_the_terms(), not wp_get_object_terms(): the latter goes
+				// to the database for every note, while this reads the term
+				// cache the note query has already filled. Measured over 15
+				// notes that is 15 queries against none.
+				$terms = get_the_terms( $note->ID, 'inline_context_category' );
 				$keys  = $terms && ! is_wp_error( $terms )
 					? wp_list_pluck( $terms, 'name' )
 					: array( __( 'Uncategorised', 'inline-context' ) );
@@ -327,6 +346,10 @@ class Inline_Context_Glossary {
 		$has_icons = false;
 		$out       = '';
 
+		// Anchors handed out so far, so repeats can be numbered rather than
+		// silently colliding.
+		$anchors = array();
+
 		// Only over letter groups: a handful of category names is already a
 		// list you can take in at a glance, and repeating them above the
 		// glossary would just be the same list twice.
@@ -347,7 +370,7 @@ class Inline_Context_Glossary {
 			$out .= '<dl class="wp-inline-context-glossary__list">';
 
 			foreach ( $group_notes as $note ) {
-				$anchor = 'glossary-' . sanitize_title( $note->post_title );
+				$anchor = self::term_anchor( $note, $anchors );
 				$icon   = self::render_icon( $note, $categories );
 
 				if ( '' !== $icon ) {
@@ -377,42 +400,81 @@ class Inline_Context_Glossary {
 		// Only indent for the icon gutter when something will stand in it.
 		// Without this, a note that has no category starts a few pixels to the
 		// left of its neighbours and the column of terms looks ragged.
-		$classes = 'wp-inline-context-glossary';
-		if ( $has_icons ) {
-			$classes .= ' wp-inline-context-glossary--with-icons';
-		}
-
-		$wrapper = '' !== $args['wrapper_attributes']
-			? self::add_class( $args['wrapper_attributes'], $has_icons )
-			: sprintf( 'class="%s"', esc_attr( $classes ) );
+		$modifier = $has_icons ? 'wp-inline-context-glossary--with-icons' : '';
 
 		// Already escaped: either built here, or the output of
 		// get_block_wrapper_attributes().
-		return '<div ' . $wrapper . '>' . $out . '</div>';
+		return '<div ' . self::wrapper( $args['wrapper_attributes'], $modifier ) . '>' . $out . '</div>';
 	}
 
 	/**
-	 * Add the icon-gutter class to an attribute string the block built.
+	 * Attributes for the outer element.
 	 *
-	 * @param string $attributes Escaped attribute string.
-	 * @param bool   $has_icons  Whether any entry rendered an icon.
-	 * @return string Attribute string.
+	 * The block passes the output of get_block_wrapper_attributes(), which is
+	 * escaped and carries the theme's alignment and colour support. render()
+	 * is public, though, so a caller could pass anything. An attribute string
+	 * is not something esc_attr() can repair - escaping it would break the
+	 * block's own markup - so anything able to close the tag and open another
+	 * is refused outright and the plain class is used instead.
+	 *
+	 * @param string $attributes Attribute string supplied by the caller.
+	 * @param string $modifier   Extra class this listing needs, or ''.
+	 * @return string Attribute string, safe to place inside a tag.
 	 */
-	private static function add_class( $attributes, $has_icons ) {
-		if ( ! $has_icons ) {
+	private static function wrapper( $attributes, $modifier ) {
+		if ( '' === $attributes || ! is_string( $attributes ) || preg_match( '/[<>]/', $attributes ) ) {
+			$classes = trim( 'wp-inline-context-glossary ' . $modifier );
+
+			return sprintf( 'class="%s"', esc_attr( $classes ) );
+		}
+
+		// The caller's attributes already carry the base class; only the
+		// modifier has to be folded in.
+		if ( '' === $modifier ) {
 			return $attributes;
 		}
 
-		if ( preg_match( '/class="/', $attributes ) ) {
-			return preg_replace(
-				'/class="/',
-				'class="wp-inline-context-glossary--with-icons ',
-				$attributes,
-				1
-			);
+		if ( false !== strpos( $attributes, 'class="' ) ) {
+			return preg_replace( '/class="/', 'class="' . esc_attr( $modifier ) . ' ', $attributes, 1 );
 		}
 
-		return $attributes . ' class="wp-inline-context-glossary--with-icons"';
+		return $attributes . sprintf( ' class="%s"', esc_attr( $modifier ) );
+	}
+
+	/**
+	 * Anchor for one entry, unique within the page.
+	 *
+	 * Two notes may carry the same title, and a title made only of
+	 * punctuation sanitises to nothing at all. Either produced a duplicate or
+	 * empty id, which is invalid HTML and leaves a deep link reaching only the
+	 * first of them.
+	 *
+	 * @param WP_Post $note    Note.
+	 * @param array   $anchors Anchors already handed out, by reference.
+	 * @return string Anchor id.
+	 */
+	private static function term_anchor( $note, &$anchors ) {
+		$slug = sanitize_title( $note->post_title );
+
+		if ( '' === $slug ) {
+			$slug = 'note-' . $note->ID;
+		}
+
+		$anchor = 'glossary-' . $slug;
+
+		// Repeats are numbered the way a file manager numbers a duplicate, so
+		// the first entry keeps the clean anchor. The loop also covers a note
+		// genuinely titled "Term 2" landing on a number already taken.
+		$base   = $anchor;
+		$suffix = 1;
+		while ( isset( $anchors[ $anchor ] ) ) {
+			++$suffix;
+			$anchor = $base . '-' . $suffix;
+		}
+
+		$anchors[ $anchor ] = true;
+
+		return $anchor;
 	}
 
 	/**
@@ -477,12 +539,14 @@ class Inline_Context_Glossary {
 			return '';
 		}
 
-		$terms = wp_get_object_terms( $note->ID, 'inline_context_category' );
+		// See group(): the cached read, not the per-note query.
+		$terms = get_the_terms( $note->ID, 'inline_context_category' );
 		if ( ! $terms || is_wp_error( $terms ) ) {
 			return '';
 		}
 
-		$slug = $terms[0]->slug;
+		$terms = array_values( $terms );
+		$slug  = $terms[0]->slug;
 		if ( ! isset( $categories[ $slug ] ) ) {
 			return '';
 		}

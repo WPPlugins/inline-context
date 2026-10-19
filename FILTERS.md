@@ -33,6 +33,47 @@ add_filter( 'inline_context_allowed_attributes', function( $attributes ) {
 
 ---
 
+### `inline_context_glossary_query_args`
+
+Change the query behind the Glossary block and the `[inline_context_glossary]`
+shortcode.
+
+A glossary lists everything by design, so the query is unbounded. On a site with
+thousands of notes that is a great deal to load into one page, and this filter is
+the place to cap or page it without forking the renderer.
+
+**Type:** PHP
+**Location:** `includes/class-inline-context-glossary.php`
+**Since:** 2.9.2
+**Parameters:**
+
+- `array $query` — `WP_Query` arguments, as passed to `get_posts()`
+- `array $args` — the resolved glossary options (`group_by`, `categories`,
+  `only_reusable`, `hide_unused`, and the rest)
+
+**Example:**
+
+```php
+// Cap any glossary at 500 entries.
+add_filter( 'inline_context_glossary_query_args', function ( $query ) {
+    $query['posts_per_page'] = 500;
+    return $query;
+} );
+```
+
+```php
+// Order by when the note was written rather than by title.
+add_filter( 'inline_context_glossary_query_args', function ( $query, $args ) {
+    if ( 'none' === $args['group_by'] ) {
+        $query['orderby'] = 'date';
+        $query['order']   = 'DESC';
+    }
+    return $query;
+}, 10, 2 );
+```
+
+---
+
 ## JavaScript Filters (Frontend)
 
 All JavaScript filters use the WordPress hooks API (`wp.hooks.applyFilters`). Add these in your theme's JavaScript or a separate plugin.

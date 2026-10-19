@@ -3,7 +3,7 @@
  * Plugin Name: Inline Context
  * Plugin URI: https://wordpress.org/plugins/inline-context/
  * Description: Add inline expandable context to selected text in the block editor with direct anchor linking. Click to reveal, click again to hide.
- * Version: 2.9.1
+ * Version: 2.9.2
  * Author: Joop Laan
  * Author URI: https://profiles.wordpress.org/joop/
  * License: GPL-2.0-or-later
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INLINE_CONTEXT_VERSION', '2.9.1' );
+define( 'INLINE_CONTEXT_VERSION', '2.9.2' );
 
 // Load modular classes.
 require_once __DIR__ . '/includes/class-inline-context-utils.php';
@@ -306,14 +306,39 @@ add_filter(
  * One-time cleanup function to rebuild usage data for all notes.
  * This fixes corrupted data from the old data structure.
  *
- * To use: Add ?inline_context_rebuild=1 to any admin URL while logged in as admin.
- * Example: wp-admin/edit.php?post_type=inline_context_note&inline_context_rebuild=1
+ * The request needs a nonce as well as the capability. It rewrites every
+ * note's usage meta and reads the content of every post and page to do it,
+ * so a plain link would be enough for another site to make an administrator
+ * run it by visiting a page - repeatedly, and on a large site expensively.
+ *
+ * To build the URL, from the admin:
+ *
+ *     wp_nonce_url(
+ *         admin_url( 'edit.php?post_type=inline_context_note&inline_context_rebuild=1' ),
+ *         'inline_context_rebuild'
+ *     );
+ *
+ * Or with WP-CLI: `wp eval 'echo wp_create_nonce( "inline_context_rebuild" );'`
+ * and append it as `_wpnonce`.
  */
 add_action(
 	'admin_init',
 	function () {
-		if ( ! isset( $_GET['inline_context_rebuild'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin URL parameter for rebuild action.
+		if ( ! isset( $_GET['inline_context_rebuild'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Presence check only; the nonce is verified immediately below.
 			return;
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'inline_context_rebuild' ) ) {
+			wp_die(
+				esc_html__( 'This rebuild link has expired or is not valid. Please generate a new one.', 'inline-context' ),
+				esc_html__( 'Inline Context', 'inline-context' ),
+				array( 'response' => 403 )
+			);
 		}
 
 		// Reset all note usage data - use direct DB delete to avoid cache issues.
@@ -327,7 +352,7 @@ add_action(
 
 		global $wpdb;
 		foreach ( $all_notes as $note_id ) {
-			// @codingStandardsIgnoreStart - Direct DB operations intentional for rebuild.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Deleting meta directly, to clear rows delete_post_meta() leaves cached.
 			// Delete from database directly to avoid cache issues.
 			$wpdb->delete(
 				$wpdb->postmeta,
@@ -343,7 +368,7 @@ add_action(
 					'meta_key' => 'usage_count',
 				)
 			);
-			// @codingStandardsIgnoreEnd
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			// Clear the cache for this post.
 			wp_cache_delete( $note_id, 'post_meta' );
 		} // Scan all posts and pages to rebuild usage data.
@@ -416,22 +441,32 @@ add_action(
 add_action(
 	'admin_notices',
 	function () {
-		// @codingStandardsIgnoreStart - Checking URL parameters for display-only admin notices.
-		// Display rebuild success notice.
-		if (isset($_GET['rebuilt']) && '1' === $_GET['rebuilt'] && isset($_GET['post_type']) && 'inline_context_note' === $_GET['post_type']) {
+		// Read-only notices. Both reads are narrowed to a specific sniff rather
+		// than disabling every rule for the block: the blanket suppression that
+		// used to sit here also switched off the escaping and nonce sniffs,
+		// which is how a rebuild action without a nonce went unnoticed in the
+		// same file.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only notice after a nonce-checked action.
+		$rebuilt = isset( $_GET['rebuilt'] ) ? sanitize_text_field( wp_unslash( $_GET['rebuilt'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only; identifies which screen is being viewed.
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+
+		if ( '1' === $rebuilt && 'inline_context_note' === $post_type ) {
 			echo '<div class="notice notice-success is-dismissible">';
-			echo '<p><strong>' . esc_html__('Success!', 'inline-context') . '</strong> ';
-			echo esc_html__('Usage data has been rebuilt for all inline context notes.', 'inline-context');
+			echo '<p><strong>' . esc_html__( 'Success!', 'inline-context' ) . '</strong> ';
+			echo esc_html__( 'Usage data has been rebuilt for all inline context notes.', 'inline-context' );
 			echo '</p>';
 			echo '</div>';
 		}
 
 		// Display transient admin notices (for post save validations).
 		$screen = get_current_screen();
-		if ($screen && isset($_GET['post']) && 'inline_context_note' === $screen->id) {
-			$post_id = intval($_GET['post']);
-			$notices = get_transient('inline_context_admin_notice_' . $post_id);
-			// @codingStandardsIgnoreEnd.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only; identifies which post is being edited.
+		$viewed = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+
+		if ( $screen && $viewed && 'inline_context_note' === $screen->id ) {
+			$post_id = $viewed;
+			$notices = get_transient( 'inline_context_admin_notice_' . $post_id );
 			if ( $notices ) {
 				foreach ( $notices as $notice ) {
 					$type = 'error' === $notice['type'] ? 'error' : 'warning';
