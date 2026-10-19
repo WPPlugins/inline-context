@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "inline-context/glossary",
+	"title": "Glossary",
+	"category": "widgets",
+	"icon": "book-alt",
+	"description": "List your inline context notes as a glossary, grouped alphabetically or by category.",
+	"keywords": [
+		"glossary",
+		"notes",
+		"definitions",
+		"index",
+		"terms"
+	],
+	"textdomain": "inline-context",
+	"attributes": {
+		"groupBy": {
+			"type": "string",
+			"default": "letter",
+			"enum": [
+				"letter",
+				"category",
+				"none"
+			]
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"onlyReusable": {
+			"type": "boolean",
+			"default": true
+		},
+		"showUsage": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideUnused": {
+			"type": "boolean",
+			"default": false
+		},
+		"showIcons": {
+			"type": "boolean",
+			"default": true
+		},
+		"showJumpBar": {
+			"type": "boolean",
+			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"editorScript": "file:../../build/glossary.js",
+	"style": "file:../../build/glossary.css",
+	"editorStyle": "file:../../build/glossary.css"
+}

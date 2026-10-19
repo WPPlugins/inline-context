@@ -3,6 +3,73 @@
 This file contains the complete changelog for all versions of the Inline Context plugin.
 For major version highlights, see README.md and readme.txt.
 
+## Version 2.9.0 - October 18, 2026
+
+* NEW: A Glossary block, and an `[inline_context_glossary]` shortcode that takes
+  the same options, listing your notes on a page you control. The terms in it are
+  the same notes already explaining themselves inline throughout the site, so the
+  page cannot drift out of date with the prose the way a hand-maintained glossary
+  does.
+* NEW: Entries group by first letter or by category, or not at all. Letter groups
+  fold accents, so "Élan vital" files under E rather than in a group of its own,
+  and numerals and symbols collect under "#" the way a printed glossary does.
+* NEW: An A-Z jump bar over letter groups, listing only the letters that have
+  entries. It is left out below two groups, and over category groups, where it
+  would print the same short list twice.
+* NEW: Every term and group heading carries an id, so a single term can be linked
+  to directly.
+* NEW: Options to filter to chosen categories, to include one-off notes as well as
+  reusable ones, to hide notes nothing links to yet, and to list the posts each
+  note explains - reusing the usage data already behind the Notes Library's "Used
+  In" column.
+* NEW: Those "Used in" links point at the note's own place in the article rather
+  than the top of it. The frontend script opens a note whose anchor matches the
+  hash and scrolls to it, so the reader arrives with the passage in view and the
+  explanation already open; without JavaScript the same hash lands on that note's
+  endnote. The anchor lives only in the article's markup - usage meta records
+  which posts use a note, not where - so each article is read once per request
+  and remembered, rather than once per note. A note used several times in one
+  article links to where the reader meets it first, and an article whose markup
+  no longer holds the note still gets a working link to itself.
+* NOTE: The glossary is a block rather than an archive for the note post type.
+  `inline_context_note` is registered private on purpose, and making it public to
+  get archives for free would change URLs, sitemaps and site search on every
+  existing install. A block keeps the post type private, lets you pick the URL,
+  and lets you curate: a glossary is usually a chosen subset, not every note ever
+  written, which an archive would force.
+* NEW: Category icons can be drawn as SVG on WordPress 7.1 and later. The plugin
+  registers its own `inline-context` icon collection with core's registry, as
+  core's documentation asks third-party code to do, rather than registering into
+  `core/`. Twelve icons, generated from @wordpress/icons by bin/build-icons.mjs.
+* NEW: A visual picker on the category screen. The free-text field stays, because
+  it has always accepted any Dashicons class and a curated set of twelve cannot
+  replace 300.
+* NEW: An opt-in switch, offered in Settings and on the category screen. It
+  converts only categories where every icon has an exact match, names the ones it
+  cannot convert along with the values that blocked them, and does nothing until
+  asked. A category with one mappable icon and one unmappable icon is left alone
+  rather than half converted.
+* IMPROVED: SVG icons are centred with `calc(0.5cap - size/2)`, derived from the
+  font's real cap height rather than tuned to one theme. Measured against the
+  text's optical centre across Twenty Twenty-Five, Twenty Twenty-One, Twenty
+  Twenty and Twenty Sixteen, they land within 0.001em every time; the Dashicons
+  value ranged from 0.012em to 0.040em depending on the theme's typeface. That
+  spread is why the `middle` / `0.05em` question kept coming back in 2.7.2, 2.7.3
+  and 2.8.3: there was no correct constant, only one tuned to whichever theme was
+  in front of you.
+* IMPROVED: The Dashicons font is no longer enqueued on the front end once every
+  category resolves to an SVG icon. The default chevron has been an SVG mask for
+  some time and nothing in the plugin's stylesheet references the font, so it was
+  being loaded on every page for category icons alone.
+* IMPROVED: Sites installed on WordPress 7.1 start with SVG icons, and a newly
+  added category defaults to one, instead of starting on Dashicons and being
+  offered a conversion immediately.
+* NOTE: No stored value is rewritten on upgrade. The icon value says which kind it
+  is - a slash means SVG, a `dashicons-` prefix means a font glyph - so both kinds
+  work side by side and a site moves over when it chooses to. Sites below
+  WordPress 7.1 are unaffected: the registry arrived in 7.1 and the Dashicons path
+  remains for them.
+
 ## Version 2.8.3 - October 17, 2026
 
 * FIX: The editor popover opened at the far left of the screen instead of beside

@@ -3,7 +3,7 @@
  * Plugin Name: Inline Context
  * Plugin URI: https://wordpress.org/plugins/inline-context/
  * Description: Add inline expandable context to selected text in the block editor with direct anchor linking. Click to reveal, click again to hide.
- * Version: 2.8.3
+ * Version: 2.9.0
  * Author: Joop Laan
  * Author URI: https://profiles.wordpress.org/joop/
  * License: GPL-2.0-or-later
@@ -19,10 +19,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INLINE_CONTEXT_VERSION', '2.8.3' );
+define( 'INLINE_CONTEXT_VERSION', '2.9.0' );
 
 // Load modular classes.
 require_once __DIR__ . '/includes/class-inline-context-utils.php';
+require_once __DIR__ . '/includes/class-inline-context-icons.php';
 require_once __DIR__ . '/includes/class-inline-context-cpt.php';
 require_once __DIR__ . '/includes/class-inline-context-taxonomy-meta.php';
 require_once __DIR__ . '/includes/class-inline-context-sync.php';
@@ -30,6 +31,7 @@ require_once __DIR__ . '/includes/class-inline-context-deletion.php';
 require_once __DIR__ . '/includes/class-inline-context-rest-api.php';
 require_once __DIR__ . '/includes/class-inline-context-frontend.php';
 require_once __DIR__ . '/includes/class-inline-context-abilities.php';
+require_once __DIR__ . '/includes/class-inline-context-glossary.php';
 
 // Load backward compatibility wrapper functions.
 require_once __DIR__ . '/includes/functions.php';
@@ -42,6 +44,10 @@ if ( is_admin() ) {
 // Initialize utilities (CSS output).
 $inline_context_utils = new Inline_Context_Utils();
 $inline_context_utils->init();
+
+// Category icons: registers the plugin's SVG collection on WordPress 7.1+.
+$inline_context_icons = new Inline_Context_Icons();
+$inline_context_icons->init();
 
 // Initialize CPT functionality.
 $inline_context_cpt = new Inline_Context_CPT();
@@ -66,6 +72,10 @@ $inline_context_rest_api->init();
 // Initialize frontend rendering and assets.
 $inline_context_frontend = new Inline_Context_Frontend();
 $inline_context_frontend->init();
+
+// Initialize the glossary block and shortcode.
+$inline_context_glossary = new Inline_Context_Glossary();
+$inline_context_glossary->init();
 
 // Initialize Abilities API integration (WordPress 6.9+).
 // Hook early to ensure abilities are registered before discovery.

@@ -4,7 +4,7 @@ Tags: footnotes, tooltip, glossary, annotations, sidenotes
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.8.3
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,11 +27,14 @@ Built for sites with a lot of text: editorial, research, documentation and educa
 
 Mark a note **reusable** and it joins your Notes Library. Edit it once and every post that uses it updates.
 
+Add the **Glossary** block to a page and those same notes are listed as a browsable reference - no second copy to keep in step with the first.
+
 == Key Features ==
 
 * **Two display modes** - an inline panel or a tooltip, with smart positioning and optional hover activation.
 * **Reusable notes** - a Notes Library showing each note's usage count and the posts it appears in, searchable from inside the editor.
-* **Categories** - as many as you like, each with any of 300+ Dashicons and its own colour.
+* **Glossary page** - a block, or the `[inline_context_glossary]` shortcode, listing your notes on a page you choose, grouped A-Z or by category.
+* **Categories** - as many as you like, each with its own icon and colour. On WordPress 7.1 icons are drawn as SVG, picked from a curated set; any of the 300+ Dashicons still works too.
 * **Styling without CSS** - five WCAG 2.1 AA colour presets, plus live-preview control of colours, spacing, borders and shadows.
 * **Images in notes** - inserted straight from the Media Library.
 * **Deep links** - every note has its own anchor and opens automatically when someone follows that link.
@@ -64,13 +67,22 @@ Full source, including uncompiled JS and CSS: [codeberg.org/joop/inline-context]
 == Frequently Asked Questions ==
 
 = Can I use this for footnotes, sidenotes or a glossary? =
-All three - they are the same feature with different settings. Inline mode reads as a sidenote, tooltip mode as a glossary pop-up, and without JavaScript every note is numbered as a footnote at the end of the post. Reusable notes give you a glossary you edit in one place.
+All three - they are the same feature with different settings. Inline mode reads as a sidenote, tooltip mode as a glossary pop-up, and without JavaScript every note is numbered as a footnote at the end of the post. Reusable notes give you a glossary you edit in one place, and the Glossary block puts that same set of notes on a page readers can browse.
+
+= How do I add a glossary page? =
+Create a page, add the **Glossary** block, and publish. By default it lists your reusable notes grouped by first letter, with an A-Z jump bar. In the sidebar you can group by category instead, restrict it to chosen categories, include one-off notes, hide notes nothing links to yet, and show links to the posts each note explains. Those links go to the note's own place in the article, not the top of it, and the note opens as the reader arrives.
+
+If you would rather not use the block - in a widget, a template, or the Classic Editor - `[inline_context_glossary]` takes the same options: `group_by="letter|category|none"`, `categories="definition,source"`, `only_reusable="true"`, `show_usage="false"`, `hide_unused="false"`, `show_icons="true"`, `show_jump_bar="true"` and `heading_level="2"`.
+
+Every term gets its own id, so you can link straight to one: `/glossary/#glossary-your-term`.
 
 = Does this work with the Classic Editor? =
-No. Inline Context is built specifically for the WordPress Block Editor (Gutenberg).
+Not for writing the notes into your text. Attaching a note to a phrase is a Block Editor format, and it has no Classic Editor equivalent - that part needs Gutenberg.
+
+The rest does work. The Notes Library runs on a classic edit screen by design, so reusable notes can be written and organised there, and `[inline_context_glossary]` renders wherever a shortcode does, Classic Editor posts included. So a Classic Editor site can keep a glossary page; what it cannot do is anchor a note to a phrase mid-sentence.
 
 = Does it work with page builders like Elementor or Divi? =
-Notes are created in the block editor, so you cannot insert one from a page builder's own editing screen. Notes already in your content display normally on the front end, whatever renders the page.
+Notes are created in the block editor, so you cannot insert one from a page builder's own editing screen. Notes already in your content display normally on the front end, whatever renders the page, and `[inline_context_glossary]` works in any builder that accepts shortcodes.
 
 = Does it work with caching and optimisation plugins? =
 Yes. If notes jump to the bottom of the page instead of opening, you are on a version before 2.8.2, where a plugin that delayed or deferred JavaScript could stop the script running. Update, or exclude `inline-context/build/frontend.js` from JavaScript delay and defer.
@@ -99,6 +111,9 @@ No. Create as many categories as your content structure requires.
 = Can I use any Dashicon? =
 Yes. You can type any Dashicon class name to use all 300+ icons.
 
+= What are the SVG category icons? =
+On WordPress 7.1 and later the plugin ships a curated set of icons drawn as SVG instead of as glyphs from the Dashicons font. They sit correctly on the text baseline in any theme, and once no category uses a Dashicon the font is no longer loaded on the front end at all. Pick one from the grid on a category's screen. Existing categories keep their Dashicons until you choose to switch, and Settings offers to move over the ones that have an exact match.
+
 == Screenshots ==
 1. Click a term and the note opens right there - the reader never leaves the paragraph.
 2. Tooltip mode shows the same note as a compact popover that stays on screen.
@@ -111,6 +126,18 @@ Yes. You can type any Dashicon class name to use all 300+ icons.
 9. Underlined link style shown as a tooltip.
 
 == Changelog ==
+
+= 2.9.0 - October 18, 2026 =
+* NEW: Glossary block, with an [inline_context_glossary] shortcode that takes the same options, listing your notes on a page you choose
+* NEW: Glossary entries group by first letter or by category, with an A-Z jump bar, and every term and group heading can be linked to directly
+* NEW: Glossary options for filtering to chosen categories, including one-off notes as well as reusable ones, hiding notes nothing links to, and linking to the posts each note explains - straight to the note's own place in the article, where it opens as the reader arrives
+* NEW: Category icons can be drawn as SVG on WordPress 7.1 and later, from a curated set of twelve, instead of as glyphs from the Dashicons font
+* NEW: Visual icon picker on the category screen; the text field still accepts any Dashicons class
+* NEW: Settings offers to switch categories with an exact match over to SVG, lists the ones that have no equivalent, and changes nothing until asked
+* IMPROVED: SVG icons are centred on the font's real cap height, so they sit correctly in any theme. Measured across four themes they land within 0.001em of the text's optical centre, where Dashicons ranged from 0.012em to 0.040em depending on the theme
+* IMPROVED: The Dashicons font is no longer loaded on the front end once every category uses an SVG icon
+* IMPROVED: New sites on WordPress 7.1 start with SVG icons rather than being offered a conversion straight away
+* NOTE: Nothing changes on upgrade. Existing categories keep the icons they have, on any WordPress version, until you switch them over
 
 = 2.8.3 - October 17, 2026 =
 * FIX: The editor popover opened at the far left of the screen instead of next to the text it belongs to, on WordPress 6.3 and later

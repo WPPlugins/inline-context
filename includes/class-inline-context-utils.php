@@ -30,7 +30,7 @@ class Inline_Context_Utils {
 	 * @return array Default categories.
 	 */
 	public static function get_default_categories() {
-		return array(
+		$defaults = array(
 			'internal-article' => array(
 				'id'          => 'internal-article',
 				'name'        => __( 'Internal Article', 'inline-context' ),
@@ -60,6 +60,26 @@ class Inline_Context_Utils {
 				'color'       => '#dba617',
 			),
 		);
+
+		// A site installed on WordPress 7.1 has no reason to start on the
+		// Dashicons font and then be offered a conversion out of it. The
+		// defaults are declared as Dashicons above because that is what sites
+		// below 7.1 still need, and every one of them has an exact equivalent.
+		if ( Inline_Context_Icons::supports_svg() ) {
+			foreach ( $defaults as $slug => $category ) {
+				foreach ( Inline_Context_Icons::META_KEYS as $key ) {
+					if ( empty( $category[ $key ] ) ) {
+						continue;
+					}
+					$svg = Inline_Context_Icons::suggest_replacement( $category[ $key ] );
+					if ( $svg ) {
+						$defaults[ $slug ][ $key ] = $svg;
+					}
+				}
+			}
+		}
+
+		return $defaults;
 	}
 
 	/**
@@ -85,12 +105,21 @@ class Inline_Context_Utils {
 			$icon_open   = get_term_meta( $term->term_id, 'icon_open', true );
 			$color       = get_term_meta( $term->term_id, 'color', true );
 
+			$icon_closed = $icon_closed ? $icon_closed : 'dashicons-info';
+			$icon_open   = $icon_open ? $icon_open : 'dashicons-info';
+
 			$categories[ $term->slug ] = array(
 				'id'          => $term->term_id,
 				'slug'        => $term->slug,
 				'name'        => $term->name,
-				'icon_closed' => $icon_closed ? $icon_closed : 'dashicons-info',
-				'icon_open'   => $icon_open ? $icon_open : 'dashicons-info',
+				// The raw stored values stay, so anything reading them keeps
+				// working; `icons` carries what to actually render.
+				'icon_closed' => $icon_closed,
+				'icon_open'   => $icon_open,
+				'icons'       => array(
+					'closed' => Inline_Context_Icons::resolve( $icon_closed ),
+					'open'   => Inline_Context_Icons::resolve( $icon_open ),
+				),
 				'color'       => $color ? $color : '#2271b1',
 			);
 		}
@@ -331,8 +360,8 @@ class Inline_Context_Utils {
 
 		// Add icon placement setting as CSS variables.
 		// Map setting values to CSS vertical-align values (for inline) and align-self (for flex).
-		$icon_placement       = get_option( 'inline_context_icon_placement', 'middle' );
-		$css_placement_map    = array(
+		$icon_placement    = get_option( 'inline_context_icon_placement', 'middle' );
+		$css_placement_map = array(
 			'top'    => 'text-top',    // Align with top of parent's font.
 			// Not the CSS keyword `middle`: that aligns the icon's midpoint to the
 			// baseline plus half the *x-height*, which lands well below the optical
@@ -341,6 +370,18 @@ class Inline_Context_Utils {
 			// Unreleased entry in changelog.txt before changing this back.
 			'middle' => '0.05em',      // Visually centered with text.
 			'bottom' => '-0.15em',     // Slightly below middle, above baseline.
+		);
+		// SVG icons need their own values. An inline SVG has no font baseline,
+		// so "middle" is computed from the real cap height rather than being a
+		// tuned constant; top and bottom mean the same thing for both kinds.
+		$svg_placement_map    = array(
+			'top'    => 'text-top',
+			'middle' => 'calc(0.5cap - (var(--wp--custom--inline-context--chevron--size, 0.7em) / 2))',
+			// The Dashicons element sets font-size to the icon size, so its
+			// -0.15em is relative to that, not to the surrounding text. The SVG
+			// inherits font-size, so the same shift has to be expressed against
+			// the icon size explicitly or the two kinds sit at different heights.
+			'bottom' => 'calc(var(--wp--custom--inline-context--chevron--size, 0.7em) * -0.15)',
 		);
 		$css_flex_align_map   = array(
 			'top'    => 'flex-start', // Align to top of flex container.
@@ -357,6 +398,15 @@ class Inline_Context_Utils {
 		$css .= sprintf(
 			'--wp--custom--inline-context--icon-flex-align: %s;',
 			esc_attr( $css_flex_align_value )
+		);
+
+		$svg_placement_value = isset( $svg_placement_map[ $icon_placement ] )
+			? $svg_placement_map[ $icon_placement ]
+			: $svg_placement_map['middle'];
+
+		$css .= sprintf(
+			'--wp--custom--inline-context--icon-placement-svg: %s;',
+			$svg_placement_value
 		);
 
 		$css .= '}';

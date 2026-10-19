@@ -13,6 +13,90 @@ if ( ! is_admin() ) {
 }
 
 /**
+ * Report how category icons are drawn, and offer the switch to SVG.
+ *
+ * The offer also appears on the Note Categories screen, but only when
+ * something is convertible, and only to someone who happens to open it. This
+ * is the place a person looks when they go searching for the setting on
+ * purpose, so it states the position either way rather than staying silent.
+ */
+function inline_context_render_icon_format_row() {
+	if ( ! Inline_Context_Icons::supports_svg() ) {
+		printf(
+			'<p class="description">%s</p>',
+			esc_html__( 'Category icons are drawn with the Dashicons font. WordPress 7.1 or later can draw them as SVG instead.', 'inline-context' )
+		);
+		return;
+	}
+
+	$plan        = Inline_Context_Icons::plan_conversion();
+	$convertible = count( $plan['convertible'] );
+	$blocked     = count( $plan['blocked'] );
+	$done        = count( $plan['done'] );
+
+	echo '<p>';
+	if ( $done && ! $convertible && ! $blocked ) {
+		esc_html_e( 'Every category uses SVG icons.', 'inline-context' );
+	} else {
+		printf(
+			/* translators: 1: categories on SVG, 2: categories on Dashicons. */
+			esc_html__( '%1$d using SVG, %2$d using the Dashicons font.', 'inline-context' ),
+			(int) $done,
+			(int) ( $convertible + $blocked )
+		);
+	}
+	echo '</p>';
+
+	if ( $convertible ) {
+		printf(
+			'<p><a class="button" href="%1$s">%2$s</a></p>',
+			esc_url(
+				wp_nonce_url(
+					admin_url( 'admin-post.php?action=inline_context_convert_icons' ),
+					'inline_context_convert_icons'
+				)
+			),
+			esc_html(
+				sprintf(
+					/* translators: %d: number of categories. */
+					_n(
+						'Switch %d category to SVG icons',
+						'Switch %d categories to SVG icons',
+						$convertible,
+						'inline-context'
+					),
+					$convertible
+				)
+			)
+		);
+	}
+
+	if ( $blocked ) {
+		printf(
+			'<p class="description">%s</p>',
+			esc_html(
+				sprintf(
+					/* translators: %d: number of categories. */
+					_n(
+						'%d category uses an icon with no equivalent in the curated set, and keeps its Dashicon. Choose a replacement on its own screen if you want to move it over.',
+						'%d categories use icons with no equivalent in the curated set, and keep their Dashicons. Choose replacements on their own screens if you want to move them over.',
+						$blocked,
+						'inline-context'
+					),
+					$blocked
+				)
+			)
+		);
+	}
+
+	printf(
+		'<p class="description"><a href="%1$s">%2$s</a></p>',
+		esc_url( admin_url( 'edit-tags.php?taxonomy=inline_context_category&post_type=inline_context_note' ) ),
+		esc_html__( 'Manage note categories', 'inline-context' )
+	);
+}
+
+/**
  * Export plugin settings as JSON file
  */
 function inline_context_export_settings() {
@@ -987,6 +1071,12 @@ function inline_context_render_settings_page() {
 									<?php esc_html_e( 'Controls the vertical position of both the chevron icon and category icons. Only applies to the Text link style.', 'inline-context' ); ?>
 								</p>
 							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Category icons', 'inline-context' ); ?></th>
+						<td>
+							<?php inline_context_render_icon_format_row(); ?>
 						</td>
 					</tr>
 					<tr>

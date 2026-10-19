@@ -266,12 +266,16 @@ class Inline_Context_Frontend {
 			true
 		);
 
+		// Fetched once and reused: the same data decides what the frontend
+		// draws and whether the Dashicons font is needed at all.
+		$categories = inline_context_get_categories();
+
 		// Pass settings and categories to frontend.
 		wp_localize_script(
 			'inline-context-frontend',
 			'inlineContextData',
 			array(
-				'categories'        => inline_context_get_categories(),
+				'categories'        => $categories,
 				'displayMode'       => get_option( 'inline_context_display_mode', 'inline' ),
 				'linkStyle'         => get_option( 'inline_context_link_style', 'text' ),
 				'iconPlacement'     => get_option( 'inline_context_icon_placement', 'middle' ),
@@ -281,8 +285,14 @@ class Inline_Context_Frontend {
 			)
 		);
 
-		// Enqueue Dashicons for category icons.
-		wp_enqueue_style( 'dashicons' );
+		// The Dashicons font is loaded only for category icons - the default
+		// chevron has been an SVG mask for some time, and nothing in this
+		// plugin's own stylesheet references the font. Once every category
+		// draws as SVG there is nothing left for it to render, so it is not
+		// worth a stylesheet request on every page of the site.
+		if ( Inline_Context_Icons::needs_dashicons_font( $categories ) ) {
+			wp_enqueue_style( 'dashicons' );
+		}
 
 		// Use compiled frontend styles from SCSS build.
 		wp_enqueue_style(
