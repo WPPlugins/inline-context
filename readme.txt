@@ -4,7 +4,7 @@ Tags: footnotes, tooltip, glossary, annotations, sidenotes
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.9.2
+Stable tag: 2.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,7 @@ Add the **Glossary** block to a page and those same notes are listed as a browsa
 
 == Accessibility ==
 
-Operable by keyboard throughout, with full ARIA state, Escape to close, and focus returned to where it started. Note content is sanitised with DOMPurify.
+Operable by keyboard throughout, with full ARIA state, Escape to close, and focus returned to where it started - in both display modes. Triggers are announced as the buttons they behave like, and every control in the note editor has a name. Note content is sanitised with DOMPurify.
 
 If JavaScript does not run, the notes fall back to a numbered endnote list at the foot of the post, each with a link back to its place in the text, so the content stays reachable either way.
 
@@ -124,8 +124,19 @@ On WordPress 7.1 and later the plugin ships a curated set of icons drawn as SVG 
 7. Pill link style, before the reader clicks.
 8. Underlined link style with the note expanded inline.
 9. Underlined link style shown as a tooltip.
+10. Search for a word that only exists inside a note, and the note opens with the word marked.
 
 == Changelog ==
+
+= 2.10.0 - October 20, 2026 =
+* NEW: Search for a word that only appears inside a note, and the note opens with the word marked - on the results page and on the article you click through to
+* NEW: The glossary describes itself to search engines as a DefinedTermSet, so a glossary page is read as a glossary. Switchable per block
+* FIX: Three settings did nothing at all. Animations and Images in notes could be switched off in the admin while the page carried on exactly as before
+* FIX: Notes are announced as buttons, which is what they behave like, instead of as links
+* FIX: Escape closes a note and returns focus in both display modes. It only ever worked in tooltip mode, not in the default
+* FIX: Every control in the note editor now has a name. A screen reader announced eight identical “button”s for the formatting toolbar
+* FIX: The filter in the Notes Library had no accessible name
+* FIX: Two glossaries on one page no longer give the same note the same id twice
 
 = 2.9.2 - October 19, 2026 =
 * SECURITY: The maintenance action that rebuilds note usage data could be triggered by a link alone. It now requires a nonce as well as the administrator capability, so another site cannot make an administrator run it by getting them to visit a page

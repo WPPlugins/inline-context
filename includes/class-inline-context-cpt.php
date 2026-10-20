@@ -257,7 +257,10 @@ class Inline_Context_CPT {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Safe read-only GET parameter for filtering list table.
 		$reusable_filter = isset( $_GET['reusable_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['reusable_filter'] ) ) : '';
 		?>
-		<select name="reusable_filter">
+		<label class="screen-reader-text" for="inline-context-reusable-filter">
+			<?php esc_html_e( 'Filter notes by whether they are reusable', 'inline-context' ); ?>
+		</label>
+		<select name="reusable_filter" id="inline-context-reusable-filter">
 			<option value=""><?php esc_html_e( 'All Notes', 'inline-context' ); ?></option>
 			<option value="reusable" <?php selected( $reusable_filter, 'reusable' ); ?>>
 				<?php esc_html_e( 'Reusable Only', 'inline-context' ); ?>

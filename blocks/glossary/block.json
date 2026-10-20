@@ -51,6 +51,10 @@
 			"type": "boolean",
 			"default": true
 		},
+		"structuredData": {
+			"type": "boolean",
+			"default": true
+		},
 		"headingLevel": {
 			"type": "number",
 			"default": 2

@@ -24,6 +24,21 @@ defined( 'ABSPATH' ) || exit;
 class Inline_Context_Glossary {
 
 	/**
+	 * Anchors handed out for the response being rendered.
+	 *
+	 * @var array
+	 */
+	private static $anchors = array();
+
+	/**
+	 * The page those anchors belong to, so a new one starts clean.
+	 *
+	 * @var int|null
+	 */
+	private static $anchors_for = null;
+
+
+	/**
 	 * Register hooks.
 	 */
 	public function init() {
@@ -95,14 +110,15 @@ class Inline_Context_Glossary {
 		$attributes = wp_parse_args(
 			$attributes,
 			array(
-				'onlyReusable' => true,
-				'groupBy'      => 'letter',
-				'categories'   => array(),
-				'showUsage'    => false,
-				'hideUnused'   => false,
-				'showIcons'    => true,
-				'showJumpBar'  => true,
-				'headingLevel' => 2,
+				'onlyReusable'   => true,
+				'groupBy'        => 'letter',
+				'categories'     => array(),
+				'showUsage'      => false,
+				'hideUnused'     => false,
+				'showIcons'      => true,
+				'showJumpBar'    => true,
+				'structuredData' => true,
+				'headingLevel'   => 2,
 			)
 		);
 
@@ -115,6 +131,7 @@ class Inline_Context_Glossary {
 				'hide_unused'        => (bool) $attributes['hideUnused'],
 				'show_icons'         => (bool) $attributes['showIcons'],
 				'show_jump_bar'      => (bool) $attributes['showJumpBar'],
+				'structured_data'    => (bool) $attributes['structuredData'],
 				'heading_level'      => (int) $attributes['headingLevel'],
 				'wrapper_attributes' => function_exists( 'get_block_wrapper_attributes' )
 					? get_block_wrapper_attributes( array( 'class' => 'wp-inline-context-glossary' ) )
@@ -154,6 +171,8 @@ class Inline_Context_Glossary {
 			'show_icons'         => true,
 			// A jump bar only earns its place over a list long enough to scroll.
 			'show_jump_bar'      => true,
+			// DefinedTermSet markup for search engines.
+			'structured_data'    => true,
 			'heading_level'      => 2,
 			// Escaped attribute string for the outer element, so the block can
 			// pass through theme alignment and colour support.
@@ -170,14 +189,15 @@ class Inline_Context_Glossary {
 	public static function shortcode( $atts ) {
 		$atts = shortcode_atts(
 			array(
-				'only_reusable' => 'true',
-				'group_by'      => 'letter',
-				'categories'    => '',
-				'show_usage'    => 'false',
-				'hide_unused'   => 'false',
-				'show_icons'    => 'true',
-				'show_jump_bar' => 'true',
-				'heading_level' => '2',
+				'only_reusable'   => 'true',
+				'group_by'        => 'letter',
+				'categories'      => '',
+				'show_usage'      => 'false',
+				'hide_unused'     => 'false',
+				'show_icons'      => 'true',
+				'show_jump_bar'   => 'true',
+				'structured_data' => 'true',
+				'heading_level'   => '2',
 			),
 			is_array( $atts ) ? $atts : array(),
 			'inline_context_glossary'
@@ -185,14 +205,15 @@ class Inline_Context_Glossary {
 
 		return self::render(
 			array(
-				'only_reusable' => self::to_bool( $atts['only_reusable'] ),
-				'group_by'      => $atts['group_by'],
-				'categories'    => array_filter( array_map( 'trim', explode( ',', (string) $atts['categories'] ) ) ),
-				'show_usage'    => self::to_bool( $atts['show_usage'] ),
-				'hide_unused'   => self::to_bool( $atts['hide_unused'] ),
-				'show_icons'    => self::to_bool( $atts['show_icons'] ),
-				'show_jump_bar' => self::to_bool( $atts['show_jump_bar'] ),
-				'heading_level' => (int) $atts['heading_level'],
+				'only_reusable'   => self::to_bool( $atts['only_reusable'] ),
+				'group_by'        => $atts['group_by'],
+				'categories'      => array_filter( array_map( 'trim', explode( ',', (string) $atts['categories'] ) ) ),
+				'show_usage'      => self::to_bool( $atts['show_usage'] ),
+				'hide_unused'     => self::to_bool( $atts['hide_unused'] ),
+				'show_icons'      => self::to_bool( $atts['show_icons'] ),
+				'show_jump_bar'   => self::to_bool( $atts['show_jump_bar'] ),
+				'structured_data' => self::to_bool( $atts['structured_data'] ),
+				'heading_level'   => (int) $atts['heading_level'],
 			)
 		);
 	}
@@ -346,15 +367,26 @@ class Inline_Context_Glossary {
 		$has_icons = false;
 		$out       = '';
 
-		// Anchors handed out so far, so repeats can be numbered rather than
-		// silently colliding.
-		$anchors = array();
+		// Collected while rendering, so the markup search engines read and the
+		// markup people read cannot describe different sets of terms.
+		$terms = array();
+
+		// Claimed before anything is printed, because the jump bar links to
+		// the headings. Were each side to ask for its own anchor, the bar
+		// would take `glossary-group-a` and the heading, finding it held,
+		// would call itself `glossary-group-a-2` - and every link would miss.
+		$group_anchors = array();
+		foreach ( array_keys( $grouped ) as $heading ) {
+			if ( '' !== $heading ) {
+				$group_anchors[ $heading ] = self::group_anchor( $heading );
+			}
+		}
 
 		// Only over letter groups: a handful of category names is already a
 		// list you can take in at a glance, and repeating them above the
 		// glossary would just be the same list twice.
 		if ( $args['show_jump_bar'] && 'letter' === $args['group_by'] && count( $grouped ) > 1 ) {
-			$out .= self::render_jump_bar( array_keys( $grouped ) );
+			$out .= self::render_jump_bar( $group_anchors );
 		}
 
 		foreach ( $grouped as $heading => $group_notes ) {
@@ -362,7 +394,7 @@ class Inline_Context_Glossary {
 				$out .= sprintf(
 					'<h%1$d class="wp-inline-context-glossary__heading" id="%2$s">%3$s</h%1$d>',
 					$level,
-					esc_attr( self::group_anchor( $heading ) ),
+					esc_attr( $group_anchors[ $heading ] ),
 					esc_html( $heading )
 				);
 			}
@@ -370,12 +402,18 @@ class Inline_Context_Glossary {
 			$out .= '<dl class="wp-inline-context-glossary__list">';
 
 			foreach ( $group_notes as $note ) {
-				$anchor = self::term_anchor( $note, $anchors );
+				$anchor = self::term_anchor( $note );
 				$icon   = self::render_icon( $note, $categories );
 
 				if ( '' !== $icon ) {
 					$has_icons = true;
 				}
+
+				$terms[] = array(
+					'title'   => $note->post_title,
+					'anchor'  => $anchor,
+					'content' => $note->post_content,
+				);
 
 				$out .= sprintf(
 					'<dt class="wp-inline-context-glossary__term" id="%s">%s%s</dt>',
@@ -401,6 +439,10 @@ class Inline_Context_Glossary {
 		// Without this, a note that has no category starts a few pixels to the
 		// left of its neighbours and the column of terms looks ragged.
 		$modifier = $has_icons ? 'wp-inline-context-glossary--with-icons' : '';
+
+		if ( $args['structured_data'] ) {
+			$out .= self::render_schema( $terms );
+		}
 
 		// Already escaped: either built here, or the output of
 		// get_block_wrapper_attributes().
@@ -449,32 +491,113 @@ class Inline_Context_Glossary {
 	 * empty id, which is invalid HTML and leaves a deep link reaching only the
 	 * first of them.
 	 *
-	 * @param WP_Post $note    Note.
-	 * @param array   $anchors Anchors already handed out, by reference.
+	 * @param WP_Post $note Note.
 	 * @return string Anchor id.
 	 */
-	private static function term_anchor( $note, &$anchors ) {
+	private static function term_anchor( $note ) {
 		$slug = sanitize_title( $note->post_title );
 
 		if ( '' === $slug ) {
 			$slug = 'note-' . $note->ID;
 		}
 
-		$anchor = 'glossary-' . $slug;
+		return self::reserve_anchor( 'glossary-' . $slug );
+	}
 
-		// Repeats are numbered the way a file manager numbers a duplicate, so
-		// the first entry keeps the clean anchor. The loop also covers a note
-		// genuinely titled "Term 2" landing on a number already taken.
-		$base   = $anchor;
-		$suffix = 1;
-		while ( isset( $anchors[ $anchor ] ) ) {
-			++$suffix;
-			$anchor = $base . '-' . $suffix;
+	/**
+	 * Render the glossary as DefinedTermSet markup.
+	 *
+	 * A glossary page is the one place where this vocabulary earns its place.
+	 * Scattered across inline notes, a DefinedTerm says little: the note is an
+	 * aside inside an article about something else. Gathered on a page the
+	 * author built as a reference, the same notes are exactly what the
+	 * vocabulary describes, and a search engine can present them as a glossary
+	 * rather than guessing from a definition list.
+	 *
+	 * Emitted on the front end only. In the editor preview it would be noise,
+	 * and there is no canonical URL there to anchor the terms to.
+	 *
+	 * @param array $terms Collected entries: title, anchor, content.
+	 * @return string Script tag, or an empty string when there is nothing to say.
+	 */
+	private static function render_schema( $terms ) {
+		if ( empty( $terms ) || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return '';
 		}
 
-		$anchors[ $anchor ] = true;
+		$page = get_permalink();
+		if ( ! $page ) {
+			return '';
+		}
 
-		return $anchor;
+		// A page may hold more than one glossary - a definitions list and a
+		// sources list, say - and each needs an id of its own.
+		static $sequence = 0;
+		++$sequence;
+		$set_id = $page . '#inline-context-glossary-' . $sequence;
+
+		$defined = array();
+		foreach ( $terms as $term ) {
+			$url = $page . '#' . $term['anchor'];
+
+			// Schema wants prose, not markup. wpautop() is deliberately not
+			// applied first: the paragraphs would only become the newlines
+			// that are stripped on the next line.
+			$description = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $term['content'] ) ) );
+
+			$defined[] = array(
+				'@type'            => 'DefinedTerm',
+				// The anchor is unique across the whole page, including where
+				// two glossaries list the same note, so it identifies the
+				// node on its own.
+				'@id'              => $url,
+				'name'             => $term['title'],
+				'description'      => $description,
+				'url'              => $url,
+				'inDefinedTermSet' => $set_id,
+			);
+		}
+
+		$schema = array(
+			'@context'       => 'https://schema.org',
+			'@type'          => 'DefinedTermSet',
+			'@id'            => $set_id,
+			'name'           => get_the_title(),
+			'url'            => $page,
+			'inLanguage'     => get_bloginfo( 'language' ),
+			'hasDefinedTerm' => $defined,
+		);
+
+		/**
+		 * Filters the glossary's structured data before it is printed.
+		 *
+		 * Return an empty array to print nothing - useful where an SEO plugin
+		 * already describes the page and two DefinedTermSets would compete.
+		 *
+		 * @since 2.10.0
+		 *
+		 * @param array $schema The schema.org structure.
+		 * @param array $terms  The entries it was built from.
+		 */
+		$schema = apply_filters( 'inline_context_glossary_schema', $schema, $terms );
+
+		if ( empty( $schema ) ) {
+			return '';
+		}
+
+		// The HEX flags matter more than readability here: without them a note
+		// containing </script> would end the tag and the rest would be parsed
+		// as markup.
+		$json = wp_json_encode(
+			$schema,
+			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+		);
+
+		if ( false === $json ) {
+			return '';
+		}
+
+		return '<script type="application/ld+json">' . $json . '</script>';
 	}
 
 	/**
@@ -484,16 +607,16 @@ class Inline_Context_Glossary {
 	 * alphabet would mean most of the links lead nowhere, which is worse than
 	 * a shorter bar.
 	 *
-	 * @param string[] $headings Group headings, in display order.
+	 * @param array $group_anchors Heading => anchor, in display order.
 	 * @return string Markup.
 	 */
-	private static function render_jump_bar( $headings ) {
+	private static function render_jump_bar( $group_anchors ) {
 		$links = array();
 
-		foreach ( $headings as $heading ) {
+		foreach ( $group_anchors as $heading => $anchor ) {
 			$links[] = sprintf(
 				'<li><a href="#%s">%s</a></li>',
-				esc_attr( self::group_anchor( $heading ) ),
+				esc_attr( $anchor ),
 				esc_html( $heading )
 			);
 		}
@@ -503,6 +626,52 @@ class Inline_Context_Glossary {
 			esc_attr__( 'Jump to a letter', 'inline-context' ),
 			implode( '', $links )
 		);
+	}
+
+	/**
+	 * Forget the anchors handed out so far.
+	 *
+	 * Anchors have to be unique within one response, not within one call: a
+	 * page may hold two glossaries - a definitions list and a sources list,
+	 * say - and a note listed in both would otherwise carry the same id twice.
+	 * So the registry outlives a single render().
+	 *
+	 * Rendering resets it by itself when the page being rendered changes. A
+	 * process that produces several responses without that changing - a test
+	 * suite, or WP-CLI rendering in a loop - has to say so itself.
+	 */
+	public static function reset_anchors() {
+		self::$anchors     = array();
+		self::$anchors_for = null;
+	}
+
+	/**
+	 * Claim an anchor, numbering it if it is already taken.
+	 *
+	 * @param string $base Anchor without a suffix.
+	 * @return string Anchor nothing else on the page is using.
+	 */
+	private static function reserve_anchor( $base ) {
+		$page = (int) get_the_ID();
+
+		if ( self::$anchors_for !== $page ) {
+			self::reset_anchors();
+			self::$anchors_for = $page;
+		}
+
+		// Numbered the way a file manager numbers a duplicate, so the first
+		// one keeps the clean anchor. The loop also covers a base that is
+		// already a number somebody else holds.
+		$anchor = $base;
+		$suffix = 1;
+		while ( isset( self::$anchors[ $anchor ] ) ) {
+			++$suffix;
+			$anchor = $base . '-' . $suffix;
+		}
+
+		self::$anchors[ $anchor ] = true;
+
+		return $anchor;
 	}
 
 	/**
@@ -521,7 +690,7 @@ class Inline_Context_Glossary {
 			$slug = 'other';
 		}
 
-		return 'glossary-group-' . $slug;
+		return self::reserve_anchor( 'glossary-group-' . $slug );
 	}
 
 	/**

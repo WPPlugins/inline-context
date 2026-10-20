@@ -281,6 +281,17 @@ class Inline_Context_Frontend {
 				'iconPlacement'     => get_option( 'inline_context_icon_placement', 'middle' ),
 				'hoverEnabled'      => (bool) get_option( 'inline_context_tooltip_hover', false ),
 				'animationsEnabled' => (bool) get_option( 'inline_context_enable_animations', true ),
+				'searchHighlight'   => (bool) get_option( 'inline_context_search_highlight', true ),
+				'isSearch'          => is_search(),
+				// Announced when notes open without the reader asking. Sent
+				// from here rather than built in JavaScript so they are
+				// translated with the rest of the plugin.
+				'searchStrings'     => array(
+					/* translators: %s: the term the reader searched for. */
+					'one'  => __( 'A note containing “%s” has been opened below.', 'inline-context' ),
+					/* translators: 1: number of notes, 2: the term the reader searched for. */
+					'many' => __( '%1$d notes containing “%2$s” have been opened below.', 'inline-context' ),
+				),
 				'imagesEnabled'     => (bool) get_option( 'inline_context_allow_images', true ),
 			)
 		);

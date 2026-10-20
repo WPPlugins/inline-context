@@ -3,6 +3,89 @@
 This file contains the complete changelog for all versions of the Inline Context plugin.
 For major version highlights, see README.md and readme.txt.
 
+## Version 2.10.0 - October 20, 2026
+
+Two features, and a full accessibility review of the plugin that found four
+defects worth more than either of them.
+
+### Search
+
+* NEW: A reader who searches for a word that only exists inside a note now
+  arrives to find that note open, with the word marked. WordPress search has
+  always matched note text - it is cached into the post's own content, so no
+  server-side work was ever needed - but the reader then landed on an article
+  where the word they searched for was nowhere to be seen. This closes that
+  gap, on the results page as well as on the article clicked through to, since
+  many themes print whole posts in their results.
+* The term comes from an explicit `?inline-context-search=`, from the search
+  page's own query, or from a same-origin referrer. Cross-origin referrers are
+  ignored: browsers strip the query from them, and guessing is worse than
+  nothing.
+* Marking walks text nodes rather than replacing in the HTML string, which
+  would match inside tag names and attributes. The mark keeps the text as
+  written, so "Albedo" stays capitalised when someone searched "albedo".
+* Switchable under Settings, and off for terms under three characters, which
+  would match almost every note on a page.
+
+### Glossary
+
+* NEW: The glossary prints itself as a schema.org `DefinedTermSet` of
+  `DefinedTerm` entries, so a search engine can present the page as a glossary
+  rather than infer one from a definition list. Scattered across inline notes
+  that vocabulary says little; on a page built as a reference it is exactly
+  what the markup describes. Switchable per block and filterable with
+  `inline_context_glossary_schema`.
+* FIX: Two glossaries on one page gave any note they both listed the same id
+  twice - invalid markup, and a link to such a term reached only the first.
+  Anchors are now unique across the whole response rather than within one
+  listing.
+
+### Three settings that did nothing
+
+* FIX: `wp_localize_script()` turns every value into a string, so PHP `true`
+  arrives as `'1'` and `false` as `''`. Three places compared one against the
+  boolean `false`, which never matches. Two of them were settings people have
+  been able to toggle for releases: **Animations** and **Images in notes**
+  stored the option, showed it off in the admin, and changed nothing on the
+  page. Measured with animations off, a note still ran its 0.3s reveal.
+
+### Accessibility review
+
+Reviewed against WCAG 2.1 AA with axe-core over every surface the plugin draws,
+plus manual keyboard, focus, contrast, reduced-motion and reflow checks.
+
+* FIX: A note trigger said it was a link while behaving as a disclosure. The
+  server marks it `role="link"`, which is true without JavaScript - it is a
+  link down to the endnote - and the script was meant to promote it to
+  `role="button"` once it took over. That promotion sat behind "if it has no
+  role", which is never true because the server always sets one, so the line
+  had never run. It also carried `aria-expanded`, a state `role="link"` does
+  not support.
+* FIX: Escape now closes a note and returns focus in both display modes. It had
+  worked in tooltip mode since 2.1 but never in the inline panel, which is the
+  default - so the one keyboard promise in the readme held only in the mode
+  most sites do not use. It matters more inline, because opening moves focus
+  into the note.
+* FIX: The eight formatting buttons in the note editor had no accessible name.
+  Quill renders them as SVG with no text, title or label, so a screen reader
+  announced eight identical "button"s and an author could not tell bold from
+  the image picker.
+* FIX: The filter in the Notes Library was a bare `<select>` with no label.
+* FIX: Opening a note *for* the reader no longer takes focus, which used to
+  drop a keyboard or screen reader user into the middle of the document before
+  they had read a word. A polite live region says what was opened instead.
+
+What the review found in good order: no axe violations on the article, search
+results, glossary, settings or category screens; contrast far above the
+requirement (18.9:1 on a trigger, 17.4:1 in a note, 16.8:1 on a search mark,
+against 4.5:1); reduced motion honoured; no horizontal scrolling at 320px; and
+the no-JavaScript endnotes carrying a labelled section, a heading, an ordered
+list, ids and back links.
+
+Not tested: how any of this sounds in an actual screen reader. The
+accessibility tree and DOM behaviour were measured; VoiceOver, NVDA and JAWS
+were not run.
+
 ## Version 2.9.2 - October 19, 2026
 
 Found by reviewing the 2.9.x code against the WordPress Coding Standards and the

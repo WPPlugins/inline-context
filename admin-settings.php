@@ -106,6 +106,7 @@ function inline_context_export_settings() {
 		'inline_context_display_mode'      => get_option( 'inline_context_display_mode', 'inline' ),
 		'inline_context_tooltip_hover'     => get_option( 'inline_context_tooltip_hover', false ),
 		'inline_context_enable_animations' => get_option( 'inline_context_enable_animations', true ),
+		'inline_context_search_highlight'  => get_option( 'inline_context_search_highlight', true ),
 		'inline_context_link_style'        => get_option( 'inline_context_link_style', 'text' ),
 		'inline_context_icon_placement'    => get_option( 'inline_context_icon_placement', 'middle' ),
 		'inline_context_allow_images'      => get_option( 'inline_context_allow_images', true ),
@@ -169,6 +170,7 @@ function inline_context_import_settings( $file_path ) {
 		'inline_context_display_mode'      => 'inline_context_sanitize_display_mode',
 		'inline_context_tooltip_hover'     => 'rest_sanitize_boolean',
 		'inline_context_enable_animations' => 'rest_sanitize_boolean',
+		'inline_context_search_highlight'  => 'rest_sanitize_boolean',
 		'inline_context_link_style'        => 'inline_context_sanitize_link_style',
 		'inline_context_icon_placement'    => 'inline_context_sanitize_icon_placement',
 		'inline_context_allow_images'      => 'rest_sanitize_boolean',
@@ -281,6 +283,17 @@ function inline_context_register_settings() {
 			'type'              => 'boolean',
 			'sanitize_callback' => 'rest_sanitize_boolean',
 			'default'           => false,
+		)
+	);
+
+	// Register search highlighting setting.
+	register_setting(
+		'inline_context_general_settings',
+		'inline_context_search_highlight',
+		array(
+			'type'              => 'boolean',
+			'sanitize_callback' => 'rest_sanitize_boolean',
+			'default'           => true,
 		)
 	);
 
@@ -1077,6 +1090,20 @@ function inline_context_render_settings_page() {
 						<th scope="row"><?php esc_html_e( 'Category icons', 'inline-context' ); ?></th>
 						<td>
 							<?php inline_context_render_icon_format_row(); ?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Search', 'inline-context' ); ?></th>
+						<td>
+							<fieldset>
+								<label>
+									<input type="checkbox" name="inline_context_search_highlight" value="1" <?php checked( get_option( 'inline_context_search_highlight', true ) ); ?>>
+									<?php esc_html_e( 'Open the note a reader searched for', 'inline-context' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Note text is stored in the post, so WordPress search already finds words that only appear inside a note. Without this, the reader lands on a page where the word they searched for is nowhere to be seen. With it, the note opens with the term marked.', 'inline-context' ); ?>
+								</p>
+							</fieldset>
 						</td>
 					</tr>
 					<tr>

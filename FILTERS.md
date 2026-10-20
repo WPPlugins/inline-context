@@ -74,6 +74,50 @@ add_filter( 'inline_context_glossary_query_args', function ( $query, $args ) {
 
 ---
 
+### `inline_context_glossary_schema`
+
+Change, or suppress, the schema.org structured data a glossary prints.
+
+The Glossary block describes its listing as a `DefinedTermSet` of `DefinedTerm`
+entries, so a search engine can present the page as a glossary rather than infer
+one from a definition list. Returning an empty array prints nothing, which is
+what you want if an SEO plugin already describes the page — two competing
+`DefinedTermSet` nodes help nobody.
+
+**Type:** PHP
+**Location:** `includes/class-inline-context-glossary.php`
+**Since:** 2.10.0
+**Parameters:**
+
+- `array $schema` — the structure, before it is JSON encoded
+- `array $terms` — the entries it was built from (`title`, `anchor`, `content`)
+
+**Example:**
+
+```php
+// Credit the glossary to its author.
+add_filter( 'inline_context_glossary_schema', function ( $schema ) {
+    $schema['author'] = array(
+        '@type' => 'Person',
+        'name'  => 'Renee Kool',
+    );
+    return $schema;
+} );
+```
+
+```php
+// Leave structured data to the SEO plugin on this one page.
+add_filter( 'inline_context_glossary_schema', function ( $schema ) {
+    return is_page( 'glossary' ) ? array() : $schema;
+} );
+```
+
+There is also a per-block switch — **Describe the glossary for search engines**
+in the block sidebar, or `structured_data="false"` on the shortcode — for
+turning it off without code.
+
+---
+
 ## JavaScript Filters (Frontend)
 
 All JavaScript filters use the WordPress hooks API (`wp.hooks.applyFilters`). Add these in your theme's JavaScript or a separate plugin.
