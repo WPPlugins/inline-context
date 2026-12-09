@@ -19,7 +19,35 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Inline_Context_Abilities {
 
+	/**
+	 * Annotations for the abilities that only read.
+	 *
+	 * Deliberately without `readonly`. Core answers a readonly ability by
+	 * accepting only GET on the REST run endpoint, and these have been
+	 * documented as POST since 2.4, so marking them would turn every existing
+	 * caller's request into a 405. The two hints still tell AI and MCP clients
+	 * that a call changes nothing and is safe to repeat.
+	 *
+	 * @since 2.11.0
+	 */
+	const READ_ANNOTATIONS = array(
+		'destructive' => false,
+		'idempotent'  => true,
+	);
 
+	/**
+	 * Annotations for the abilities that create a note.
+	 *
+	 * Each call adds a new note, so a repeat is not harmless, but nothing that
+	 * already exists is changed or removed.
+	 *
+	 * @since 2.11.0
+	 */
+	const CREATE_ANNOTATIONS = array(
+		'readonly'    => false,
+		'destructive' => false,
+		'idempotent'  => false,
+	);
 
 	/**
 	 * Initialize the abilities integration.
@@ -65,6 +93,38 @@ class Inline_Context_Abilities {
 	}
 
 	/**
+	 * Register one ability, gated on the capabilities it needs.
+	 *
+	 * WordPress 7.2 added `required_capabilities`: core checks them before the
+	 * permission callback, and `has_required_capabilities` uses them to leave
+	 * an ability out of discovery for users who cannot run it. Earlier
+	 * versions reject the argument with a _doing_it_wrong() notice, so it is
+	 * passed only where WP_Ability knows it. The permission callback checks
+	 * the same list on every version.
+	 *
+	 * @since 2.11.0
+	 * @param string   $name         Ability name.
+	 * @param array    $args         Arguments for wp_register_ability(), without a permission callback.
+	 * @param string[] $capabilities Capabilities the current user must all have.
+	 */
+	private function register( $name, array $args, array $capabilities ) {
+		$args['permission_callback'] = static function () use ( $capabilities ) {
+			foreach ( $capabilities as $capability ) {
+				if ( ! current_user_can( $capability ) ) {
+					return false;
+				}
+			}
+			return true;
+		};
+
+		if ( method_exists( 'WP_Ability', 'get_required_capabilities' ) ) {
+			$args['required_capabilities'] = $capabilities;
+		}
+
+		wp_register_ability( $name, $args );
+	}
+
+	/**
 	 * Register create-note ability.
 	 *
 	 * Creates a new inline context note with optional category and reusability settings.
@@ -72,13 +132,13 @@ class Inline_Context_Abilities {
 	 * @since 2.4.0
 	 */
 	private function register_create_note_ability() {
-		wp_register_ability(
+		$this->register(
 			'inline-context/create-note',
 			array(
-				'label'               => __( 'Create Inline Context Note', 'inline-context' ),
-				'description'         => __( 'Create a new inline context note with rich text content, optional category, and reusability settings', 'inline-context' ),
-				'category'            => 'inline-context',
-				'input_schema'        => array(
+				'label'            => __( 'Create Inline Context Note', 'inline-context' ),
+				'description'      => __( 'Create a new inline context note with rich text content, optional category, and reusability settings', 'inline-context' ),
+				'category'         => 'inline-context',
+				'input_schema'     => array(
 					'type'       => 'object',
 					'properties' => array(
 						'title'       => array(
@@ -104,7 +164,7 @@ class Inline_Context_Abilities {
 					),
 					'required'   => array( 'title', 'content' ),
 				),
-				'output_schema'       => array(
+				'output_schema'    => array(
 					'type'       => 'object',
 					'properties' => array(
 						'success' => array(
@@ -121,14 +181,13 @@ class Inline_Context_Abilities {
 						),
 					),
 				),
-				'execute_callback'    => array( $this, 'execute_create_note' ),
-				'permission_callback' => function () {
-					return current_user_can( 'edit_posts' );
-				},
-				'meta'                => array(
+				'execute_callback' => array( $this, 'execute_create_note' ),
+				'meta'             => array(
 					'show_in_rest' => true,
+					'annotations'  => self::CREATE_ANNOTATIONS,
 				),
-			)
+			),
+			array( 'edit_posts' )
 		);
 	}
 
@@ -140,13 +199,13 @@ class Inline_Context_Abilities {
 	 * @since 2.4.0
 	 */
 	private function register_search_notes_ability() {
-		wp_register_ability(
+		$this->register(
 			'inline-context/search-notes',
 			array(
-				'label'               => __( 'Search Inline Context Notes', 'inline-context' ),
-				'description'         => __( 'Search for existing inline context notes by title or content', 'inline-context' ),
-				'category'            => 'inline-context',
-				'input_schema'        => array(
+				'label'            => __( 'Search Inline Context Notes', 'inline-context' ),
+				'description'      => __( 'Search for existing inline context notes by title or content', 'inline-context' ),
+				'category'         => 'inline-context',
+				'input_schema'     => array(
 					'type'       => 'object',
 					'properties' => array(
 						'search'        => array(
@@ -169,7 +228,7 @@ class Inline_Context_Abilities {
 					),
 					'required'   => array( 'search' ),
 				),
-				'output_schema'       => array(
+				'output_schema'    => array(
 					'type'       => 'object',
 					'properties' => array(
 						'notes' => array(
@@ -211,14 +270,13 @@ class Inline_Context_Abilities {
 					),
 					'required'   => array( 'notes', 'total' ),
 				),
-				'execute_callback'    => array( $this, 'execute_search_notes' ),
-				'permission_callback' => function () {
-					return current_user_can( 'edit_posts' );
-				},
-				'meta'                => array(
+				'execute_callback' => array( $this, 'execute_search_notes' ),
+				'meta'             => array(
 					'show_in_rest' => true,
+					'annotations'  => self::READ_ANNOTATIONS,
 				),
-			)
+			),
+			array( 'edit_posts' )
 		);
 	}
 
@@ -230,13 +288,13 @@ class Inline_Context_Abilities {
 	 * @since 2.4.0
 	 */
 	private function register_get_categories_ability() {
-		wp_register_ability(
+		$this->register(
 			'inline-context/get-categories',
 			array(
-				'label'               => __( 'Get Inline Context Categories', 'inline-context' ),
-				'description'         => __( 'Retrieve all available inline context categories with their metadata', 'inline-context' ),
-				'category'            => 'inline-context',
-				'input_schema'        => array(
+				'label'            => __( 'Get Inline Context Categories', 'inline-context' ),
+				'description'      => __( 'Retrieve all available inline context categories with their metadata', 'inline-context' ),
+				'category'         => 'inline-context',
+				'input_schema'     => array(
 					'type'       => 'object',
 					'properties' => array(
 						'include_empty' => array(
@@ -245,8 +303,12 @@ class Inline_Context_Abilities {
 							'default'     => false,
 						),
 					),
+					// Nothing is required, so a caller may send no input at all.
+					// Without a top-level default, core validates null against
+					// `type: object` and rejects the call.
+					'default'    => array(),
 				),
-				'output_schema'       => array(
+				'output_schema'    => array(
 					'type'       => 'object',
 					'properties' => array(
 						'categories' => array(
@@ -288,14 +350,13 @@ class Inline_Context_Abilities {
 					),
 					'required'   => array( 'categories' ),
 				),
-				'execute_callback'    => array( $this, 'execute_get_categories' ),
-				'permission_callback' => function () {
-					return current_user_can( 'read' );
-				},
-				'meta'                => array(
+				'execute_callback' => array( $this, 'execute_get_categories' ),
+				'meta'             => array(
 					'show_in_rest' => true,
+					'annotations'  => self::READ_ANNOTATIONS,
 				),
-			)
+			),
+			array( 'read' )
 		);
 	}
 
@@ -307,13 +368,13 @@ class Inline_Context_Abilities {
 	 * @since 2.4.0
 	 */
 	private function register_get_note_ability() {
-		wp_register_ability(
+		$this->register(
 			'inline-context/get-note',
 			array(
-				'label'               => __( 'Get Inline Context Note', 'inline-context' ),
-				'description'         => __( 'Retrieve a specific inline context note by ID', 'inline-context' ),
-				'category'            => 'inline-context',
-				'input_schema'        => array(
+				'label'            => __( 'Get Inline Context Note', 'inline-context' ),
+				'description'      => __( 'Retrieve a specific inline context note by ID', 'inline-context' ),
+				'category'         => 'inline-context',
+				'input_schema'     => array(
 					'type'       => 'object',
 					'properties' => array(
 						'note_id' => array(
@@ -324,7 +385,7 @@ class Inline_Context_Abilities {
 					),
 					'required'   => array( 'note_id' ),
 				),
-				'output_schema'       => array(
+				'output_schema'    => array(
 					'type'       => 'object',
 					'properties' => array(
 						'id'           => array(
@@ -361,14 +422,13 @@ class Inline_Context_Abilities {
 						),
 					),
 				),
-				'execute_callback'    => array( $this, 'execute_get_note' ),
-				'permission_callback' => function () {
-					return current_user_can( 'read' );
-				},
-				'meta'                => array(
+				'execute_callback' => array( $this, 'execute_get_note' ),
+				'meta'             => array(
 					'show_in_rest' => true,
+					'annotations'  => self::READ_ANNOTATIONS,
 				),
-			)
+			),
+			array( 'read' )
 		);
 	}
 
@@ -381,13 +441,13 @@ class Inline_Context_Abilities {
 	 * @since 2.4.0
 	 */
 	private function register_create_inline_note_ability() {
-		wp_register_ability(
+		$this->register(
 			'inline-context/create-inline-note',
 			array(
-				'label'               => __( 'Create Inline Note with Markup', 'inline-context' ),
-				'description'         => __( 'Create an inline context note and get HTML markup to embed in content. Perfect for AI content generators.', 'inline-context' ),
-				'category'            => 'inline-context',
-				'input_schema'        => array(
+				'label'            => __( 'Create Inline Note with Markup', 'inline-context' ),
+				'description'      => __( 'Create an inline context note and get HTML markup to embed in content. Perfect for AI content generators.', 'inline-context' ),
+				'category'         => 'inline-context',
+				'input_schema'     => array(
 					'type'       => 'object',
 					'properties' => array(
 						'text'        => array(
@@ -413,7 +473,7 @@ class Inline_Context_Abilities {
 					),
 					'required'   => array( 'text', 'note' ),
 				),
-				'output_schema'       => array(
+				'output_schema'    => array(
 					'type'       => 'object',
 					'properties' => array(
 						'success' => array(
@@ -434,14 +494,13 @@ class Inline_Context_Abilities {
 						),
 					),
 				),
-				'execute_callback'    => array( $this, 'execute_create_inline_note' ),
-				'permission_callback' => function () {
-					return current_user_can( 'edit_posts' );
-				},
-				'meta'                => array(
+				'execute_callback' => array( $this, 'execute_create_inline_note' ),
+				'meta'             => array(
 					'show_in_rest' => true,
+					'annotations'  => self::CREATE_ANNOTATIONS,
 				),
-			)
+			),
+			array( 'edit_posts' )
 		);
 	}
 

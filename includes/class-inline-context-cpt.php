@@ -103,7 +103,7 @@ class Inline_Context_CPT {
 				'supports'        => array( 'title', 'editor', 'revisions', 'custom-fields' ), // Need 'editor' for REST API content field.
 				'taxonomies'      => array( 'inline_context_category' ),
 				'show_in_rest'    => true, // Keep for REST API access.
-				'menu_icon'       => 'dashicons-info',
+				'menu_icon'       => Inline_Context_Icons::menu_icon(),
 				'capability_type' => 'post',
 				'map_meta_cap'    => true,
 			)

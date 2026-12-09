@@ -3,6 +3,64 @@
 This file contains the complete changelog for all versions of the Inline Context plugin.
 For major version highlights, see README.md and readme.txt.
 
+## Version 2.11.0 - November 27, 2026
+
+Prepared for WordPress 7.2, due December 8, 2026. Nothing in the plugin breaks
+on 7.2. This release fixes one ability that never worked without input, and
+adopts the parts of 7.2 that fit, each gated so that 7.1 and earlier carry on
+exactly as before.
+
+### Abilities
+
+* FIX: `get-categories` failed with `ability_invalid_input` whenever it was
+  called with no input. Every input it takes is optional, but core validates the
+  input against `type: object` before the callback runs, and no input arrives as
+  `null`, which is not an object. The schema now has a top-level default, so
+  callers no longer need to send `{"input": {}}`. This was not new in 7.2: it
+  failed the same way on 7.1. The tests missed it because they called the
+  plugin's callback directly and skipped core's validation entirely.
+* NEW: On WordPress 7.2 each ability declares the capabilities it needs, so
+  discovery with `?has_required_capabilities=true` leaves out what the current
+  user cannot run. A subscriber now sees `get-categories` and `get-note`, not
+  the three that create or search notes. The permission check is built from the
+  same list, so what discovery shows and what a run allows cannot disagree. 7.1
+  and earlier reject the new argument with a notice, so it is only passed where
+  core supports it.
+* NEW: Abilities carry behaviour annotations. None of them is destructive, and
+  the three that read are idempotent, so a client that checks before it acts,
+  an AI assistant for instance, can tell a lookup from a write. The reads are
+  deliberately not marked `readonly`: core then accepts only GET for them and
+  answers POST with a 405, and POST is what ABILITIES-API.md has documented
+  since 2.4.
+
+### Admin
+
+* NEW: On WordPress 7.2 the Notes menu uses the plugin's own info icon, the one
+  in the category picker, instead of the Dashicons glyph. 7.2 draws menu icons
+  as inline SVG and accepts a registered icon name. Earlier versions keep
+  `dashicons-info`.
+* FIX: The icon field on the category screen trimmed its value with `$.trim()`,
+  which jQuery deprecated in 3.5 and jQuery 4 removes. WordPress 7.2 ships
+  jQuery Migrate 3.6.0, which flags it, and jQuery 4 is tentatively planned for
+  7.3. It now uses the browser's own `trim()`.
+* NOTE: On WordPress 7.2 the "Inline Context Notes" entry that opens the
+  plugin's sidebar moves with core's redesigned Options menu, to
+  Options > Panels.
+
+### Compatibility
+
+* IMPROVED: Tested up to WordPress 7.2. Verified on 7.2 RC3 and on 7.1.4 with
+  PHP 8.2: all 118 PHPUnit tests pass on 7.2, and on 7.1 the two that cover
+  7.2-only behaviour skip while the rest pass, with no notices on either. The
+  menu icon and the category icon field were checked in a browser on both.
+* DEV: The new ability tests run through `wp_get_ability()->execute()`, which
+  is core's validation, type coercion and permission layer - the layer 7.2
+  changed, and the one the `get-categories` failure lived in.
+* DEV: `npm run lint` passes again. Two test doc comments opened with a
+  lowercase method name, and a direct meta delete keyed on `post_id` tripped
+  the slow-meta-query sniff, which is meant for meta queries. 2.10.0 shipped
+  with all four findings.
+
 ## Version 2.10.0 - October 20, 2026
 
 Two features, and a full accessibility review of the plugin that found four

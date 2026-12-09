@@ -87,6 +87,24 @@ class Inline_Context_Icons {
 	}
 
 	/**
+	 * The admin menu icon for the Notes post type.
+	 *
+	 * WordPress 7.2 draws admin menu icons as inline SVG and accepts a
+	 * registered icon name as `menu_icon`, so the menu can show the same
+	 * glyph as the category picker. Earlier versions understand only
+	 * Dashicons there. An unregistered name draws nothing and raises a
+	 * notice, so the name is used only where this class registers it.
+	 *
+	 * @return string Registered icon name on 7.2+, otherwise a Dashicons class.
+	 */
+	public static function menu_icon() {
+		if ( self::supports_svg() && function_exists( 'wp_is_valid_icon_name' ) ) {
+			return self::COLLECTION . '/info';
+		}
+		return 'dashicons-info';
+	}
+
+	/**
 	 * The curated icon set.
 	 *
 	 * @return array Icons keyed by short name, each with `label` and `svg`.

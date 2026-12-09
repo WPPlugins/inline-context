@@ -3,13 +3,13 @@
  * Plugin Name: Inline Context
  * Plugin URI: https://wordpress.org/plugins/inline-context/
  * Description: Add inline expandable context to selected text in the block editor with direct anchor linking. Click to reveal, click again to hide.
- * Version: 2.10.0
+ * Version: 2.11.0
  * Author: Joop Laan
  * Author URI: https://profiles.wordpress.org/joop/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.0
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * Text Domain: inline-context
  * Domain Path: /languages
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INLINE_CONTEXT_VERSION', '2.10.0' );
+define( 'INLINE_CONTEXT_VERSION', '2.11.0' );
 
 // Load modular classes.
 require_once __DIR__ . '/includes/class-inline-context-utils.php';
@@ -353,6 +353,7 @@ add_action(
 		global $wpdb;
 		foreach ( $all_notes as $note_id ) {
 			// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Deleting meta directly, to clear rows delete_post_meta() leaves cached.
+			// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- A delete keyed on post_id, not a meta query; meta_key only picks the row within one post.
 			// Delete from database directly to avoid cache issues.
 			$wpdb->delete(
 				$wpdb->postmeta,
@@ -368,7 +369,7 @@ add_action(
 					'meta_key' => 'usage_count',
 				)
 			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			// Clear the cache for this post.
 			wp_cache_delete( $note_id, 'post_meta' );
 		} // Scan all posts and pages to rebuild usage data.

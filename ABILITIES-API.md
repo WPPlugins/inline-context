@@ -135,10 +135,12 @@ curl -u 'admin:APP_PASSWORD' \
 
 ```bash
 curl -u 'admin:APP_PASSWORD' \
-  -X POST https://example.com/wp-json/wp-abilities/v1/abilities/inline-context/get-categories/run \
-  -H "Content-Type: application/json" \
-  -d '{"input": {}}'
+  -X POST https://example.com/wp-json/wp-abilities/v1/abilities/inline-context/get-categories/run
 ```
+
+Every input is optional here, so the body can be left out. Plugin versions up
+to 2.10 rejected that with `ability_invalid_input` ("input is not of type
+object") and needed `{"input": {}}`, which still works.
 
 **Response:**
 
@@ -387,8 +389,32 @@ Each ability requires specific WordPress capabilities:
 - **search-notes**: `edit_posts`
 - **get-categories**: `read`
 - **get-note**: `read`
+- **create-inline-note**: `edit_posts`
 
 Users without the required capability will receive a `403 Forbidden` error.
+
+On WordPress 7.2 and later the same list is also declared to core as
+`required_capabilities`. It shows in each ability's discovery response, and a
+client that lists abilities with `?has_required_capabilities=true` will not be
+offered one the current user cannot run — a subscriber sees `get-categories`
+and `get-note`, not the three that need `edit_posts`. Earlier versions do not
+know the argument and would log a notice for it, so the plugin passes it only
+where core supports it; the permission check itself is the same everywhere.
+
+## Annotations
+
+Each ability carries `meta.annotations`, which AI and MCP clients read as
+safety hints:
+
+| Ability | `destructive` | `idempotent` | `readonly` |
+| --- | --- | --- | --- |
+| `search-notes`, `get-categories`, `get-note` | `false` | `true` | not set |
+| `create-note`, `create-inline-note` | `false` | `false` | `false` |
+
+The three that only read are deliberately not marked `readonly`. Core answers
+`readonly` by accepting only GET on the `/run` endpoint and returning 405 for
+POST, and every example in this document has used POST since 2.4. All five
+abilities stay on POST.
 
 ## Error Handling
 

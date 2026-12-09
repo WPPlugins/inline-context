@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Inline Context 2.10.0\n"
+"Project-Id-Version: Inline Context 2.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/inline-context\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T19:46:59+00:00\n"
+"POT-Creation-Date: 2026-11-26T22:39:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: inline-context\n"
@@ -17,8 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: inline-context.php
 #: admin-settings.php:202
-#: includes/class-inline-context-abilities.php:48
-#: includes/class-inline-context-icons.php:120
+#: includes/class-inline-context-abilities.php:76
+#: includes/class-inline-context-icons.php:138
 #: inline-context.php:339
 #: build/index.js:2
 #: src/index.js:33
@@ -754,198 +754,198 @@ msgstr ""
 msgid "Your custom settings will be lost. Are you sure you want to apply this preset?"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:49
+#: includes/class-inline-context-abilities.php:77
 msgid "Manage inline expandable context notes within WordPress content"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:78
+#: includes/class-inline-context-abilities.php:138
 msgid "Create Inline Context Note"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:79
+#: includes/class-inline-context-abilities.php:139
 msgid "Create a new inline context note with rich text content, optional category, and reusability settings"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:86
+#: includes/class-inline-context-abilities.php:146
 msgid "Note title for identification and search"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:92
+#: includes/class-inline-context-abilities.php:152
 msgid "Note content in HTML format (supports rich text)"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:97
+#: includes/class-inline-context-abilities.php:157
 msgid "Category slug (optional)"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:101
+#: includes/class-inline-context-abilities.php:161
 msgid "Whether the note can be reused across multiple posts"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:112
-#: includes/class-inline-context-abilities.php:421
+#: includes/class-inline-context-abilities.php:172
+#: includes/class-inline-context-abilities.php:481
 msgid "Whether the note was created successfully"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:116
-#: includes/class-inline-context-abilities.php:425
+#: includes/class-inline-context-abilities.php:176
+#: includes/class-inline-context-abilities.php:485
 msgid "ID of the created note"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:120
-#: includes/class-inline-context-abilities.php:433
+#: includes/class-inline-context-abilities.php:180
+#: includes/class-inline-context-abilities.php:493
 msgid "Success or error message"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:146
+#: includes/class-inline-context-abilities.php:205
 msgid "Search Inline Context Notes"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:147
+#: includes/class-inline-context-abilities.php:206
 msgid "Search for existing inline context notes by title or content"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:154
+#: includes/class-inline-context-abilities.php:213
 msgid "Search term to match against title and content"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:159
+#: includes/class-inline-context-abilities.php:218
 msgid "Only return reusable notes"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:164
+#: includes/class-inline-context-abilities.php:223
 msgid "Maximum number of results to return"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:182
-#: includes/class-inline-context-abilities.php:332
+#: includes/class-inline-context-abilities.php:241
+#: includes/class-inline-context-abilities.php:393
 #: includes/class-inline-context-rest-api.php:69
 msgid "Note ID"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:186
-#: includes/class-inline-context-abilities.php:336
+#: includes/class-inline-context-abilities.php:245
+#: includes/class-inline-context-abilities.php:397
 msgid "Note title"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:190
-#: includes/class-inline-context-abilities.php:340
+#: includes/class-inline-context-abilities.php:249
+#: includes/class-inline-context-abilities.php:401
 msgid "Note content (HTML)"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:194
+#: includes/class-inline-context-abilities.php:253
 msgid "Short excerpt of note content"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:198
-#: includes/class-inline-context-abilities.php:344
+#: includes/class-inline-context-abilities.php:257
+#: includes/class-inline-context-abilities.php:405
 msgid "Whether note is reusable"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:202
-#: includes/class-inline-context-abilities.php:267
-#: includes/class-inline-context-abilities.php:352
+#: includes/class-inline-context-abilities.php:261
+#: includes/class-inline-context-abilities.php:329
+#: includes/class-inline-context-abilities.php:413
 msgid "Category name"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:209
+#: includes/class-inline-context-abilities.php:268
 msgid "Total number of results"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:236
+#: includes/class-inline-context-abilities.php:294
 msgid "Get Inline Context Categories"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:237
+#: includes/class-inline-context-abilities.php:295
 msgid "Retrieve all available inline context categories with their metadata"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:244
+#: includes/class-inline-context-abilities.php:302
 msgid "Include categories with no notes"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:259
-#: includes/class-inline-context-abilities.php:356
+#: includes/class-inline-context-abilities.php:321
+#: includes/class-inline-context-abilities.php:417
 msgid "Category term ID"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:263
+#: includes/class-inline-context-abilities.php:325
 msgid "Category slug"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:271
+#: includes/class-inline-context-abilities.php:333
 msgid "Category description"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:275
+#: includes/class-inline-context-abilities.php:337
 msgid "Category color (hex)"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:279
+#: includes/class-inline-context-abilities.php:341
 msgid "Dashicon class for closed state"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:283
+#: includes/class-inline-context-abilities.php:345
 msgid "Dashicon class for open state"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:313
+#: includes/class-inline-context-abilities.php:374
 msgid "Get Inline Context Note"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:314
+#: includes/class-inline-context-abilities.php:375
 msgid "Retrieve a specific inline context note by ID"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:321
+#: includes/class-inline-context-abilities.php:382
 msgid "ID of the note to retrieve"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:348
+#: includes/class-inline-context-abilities.php:409
 msgid "Number of times note is used"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:360
+#: includes/class-inline-context-abilities.php:421
 msgid "Date created (ISO 8601)"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:387
+#: includes/class-inline-context-abilities.php:447
 msgid "Create Inline Note with Markup"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:388
+#: includes/class-inline-context-abilities.php:448
 msgid "Create an inline context note and get HTML markup to embed in content. Perfect for AI content generators."
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:395
+#: includes/class-inline-context-abilities.php:455
 msgid "The text that will be linked (e.g., \"API\", \"Machine Learning\")"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:401
+#: includes/class-inline-context-abilities.php:461
 msgid "The explanatory note content in HTML format"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:406
+#: includes/class-inline-context-abilities.php:466
 msgid "Category slug (optional, e.g., \"definition\", \"example\", \"source\")"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:410
+#: includes/class-inline-context-abilities.php:470
 msgid "Whether this note can be reused in other content"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:429
+#: includes/class-inline-context-abilities.php:489
 msgid "Ready-to-use HTML markup to embed in content"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:487
+#: includes/class-inline-context-abilities.php:546
 msgid "Note created successfully"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:582
+#: includes/class-inline-context-abilities.php:641
 msgid "Note not found"
 msgstr ""
 
-#: includes/class-inline-context-abilities.php:661
+#: includes/class-inline-context-abilities.php:720
 msgid "Inline note created successfully. Use the HTML markup in your content."
 msgstr ""
 
@@ -1156,83 +1156,83 @@ msgstr ""
 msgid "Post ID where the note is used"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:218
+#: includes/class-inline-context-taxonomy-meta.php:219
 msgid "SVG category icons are available"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:220
+#: includes/class-inline-context-taxonomy-meta.php:221
 msgid "This site renders category icons with the Dashicons font. WordPress 7.1 can draw them as SVG instead, which removes the font download and the baseline alignment it brings with it."
 msgstr ""
 
 #. translators: %d: number of categories.
-#: includes/class-inline-context-taxonomy-meta.php:233
+#: includes/class-inline-context-taxonomy-meta.php:234
 #, php-format
 msgid "%d category can switch over with an exact match:"
 msgid_plural "%d categories can switch over with exact matches:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-inline-context-taxonomy-meta.php:260
+#: includes/class-inline-context-taxonomy-meta.php:261
 msgid "These keep their Dashicons, because the icons they use have no equivalent in the curated set. Nothing about them changes; pick a replacement by hand if you want to move them over:"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:280
+#: includes/class-inline-context-taxonomy-meta.php:281
 msgid "Switch these categories to SVG icons"
 msgstr ""
 
 #. translators: %d: number of categories.
-#: includes/class-inline-context-taxonomy-meta.php:306
+#: includes/class-inline-context-taxonomy-meta.php:307
 #, php-format
 msgid "%d category now uses SVG icons."
 msgid_plural "%d categories now use SVG icons."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-inline-context-taxonomy-meta.php:326
+#: includes/class-inline-context-taxonomy-meta.php:327
 msgid "You are not allowed to change category icons."
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:380
+#: includes/class-inline-context-taxonomy-meta.php:381
 msgid "Pick one of these, or type any Dashicons class in the field above."
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:392
-#: includes/class-inline-context-taxonomy-meta.php:465
+#: includes/class-inline-context-taxonomy-meta.php:393
+#: includes/class-inline-context-taxonomy-meta.php:466
 msgid "Icon (Closed State)"
 msgstr ""
 
 #. translators: %s: URL to Dashicons reference
-#: includes/class-inline-context-taxonomy-meta.php:403
-#: includes/class-inline-context-taxonomy-meta.php:477
+#: includes/class-inline-context-taxonomy-meta.php:404
+#: includes/class-inline-context-taxonomy-meta.php:478
 #, php-format
 msgid "Enter a Dashicon class (e.g., <code>dashicons-info</code>). See <a href=\"%s\" target=\"_blank\">Dashicons reference</a>."
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:415
-#: includes/class-inline-context-taxonomy-meta.php:491
+#: includes/class-inline-context-taxonomy-meta.php:416
+#: includes/class-inline-context-taxonomy-meta.php:492
 msgid "Icon (Open State)"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:423
-#: includes/class-inline-context-taxonomy-meta.php:500
+#: includes/class-inline-context-taxonomy-meta.php:424
+#: includes/class-inline-context-taxonomy-meta.php:501
 msgid "Icon to display when the note is expanded."
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:432
-#: includes/class-inline-context-taxonomy-meta.php:511
+#: includes/class-inline-context-taxonomy-meta.php:433
+#: includes/class-inline-context-taxonomy-meta.php:512
 msgid "Icon Color"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:439
-#: includes/class-inline-context-taxonomy-meta.php:520
+#: includes/class-inline-context-taxonomy-meta.php:440
+#: includes/class-inline-context-taxonomy-meta.php:521
 msgid "Color for the category icon."
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:575
+#: includes/class-inline-context-taxonomy-meta.php:576
 msgid "Icons"
 msgstr ""
 
-#: includes/class-inline-context-taxonomy-meta.php:576
+#: includes/class-inline-context-taxonomy-meta.php:577
 msgid "Color"
 msgstr ""
 
@@ -1308,11 +1308,11 @@ msgstr ""
 msgid "This rebuild link has expired or is not valid. Please generate a new one."
 msgstr ""
 
-#: inline-context.php:456
+#: inline-context.php:457
 msgid "Success!"
 msgstr ""
 
-#: inline-context.php:457
+#: inline-context.php:458
 msgid "Usage data has been rebuilt for all inline context notes."
 msgstr ""
 

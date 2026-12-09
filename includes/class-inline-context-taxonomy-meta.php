@@ -145,7 +145,8 @@ class Inline_Context_Taxonomy_Meta {
 					}
 
 					\$input.on('input change', function() {
-						var value = \$.trim(\$(this).val());
+						// Not \$.trim(): jQuery 4 removes it, and Migrate warns from WordPress 7.2.
+						var value = String(\$(this).val() || '').trim();
 						renderPreview(value, \$preview);
 						// The highlight has to follow the field, not the last
 						// click: typing a Dashicons class by hand must clear it,

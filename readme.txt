@@ -2,9 +2,9 @@
 Contributors: joop
 Tags: footnotes, tooltip, glossary, annotations, sidenotes
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.10.0
+Stable tag: 2.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,15 @@ On WordPress 7.1 and later the plugin ships a curated set of icons drawn as SVG 
 10. Search for a word that only exists inside a note, and the note opens with the word marked.
 
 == Changelog ==
+
+= 2.11.0 - November 27, 2026 =
+* FIX: The get-categories ability works when called without input. Until now it failed every time the input was left out
+* FIX: No more jQuery deprecation warning on the category screen, ahead of jQuery 4
+* NEW: On WordPress 7.2, AI assistants and other clients can ask for just the abilities the current user is allowed to run
+* NEW: Abilities say which of them are safe to repeat, and that none deletes anything
+* NEW: On WordPress 7.2 the Notes menu uses the plugin's own icon
+* NOTE: On WordPress 7.2 the Inline Context Notes sidebar is opened from Options > Panels in the editor
+* IMPROVED: Tested up to WordPress 7.2
 
 = 2.10.0 - October 20, 2026 =
 * NEW: Search for a word that only appears inside a note, and the note opens with the word marked - on the results page and on the article you click through to
